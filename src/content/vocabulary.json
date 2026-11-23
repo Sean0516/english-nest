@@ -1,5 +1,29 @@
 [
   {
+    "id": "v1795394185050",
+    "word": "Hey, can you give me access to the shared folder?\nI can view the doc but can’t make changes. Can you give me permission to edit?\nHey, I don’t seem to have access to the dashboard—could you check?\nMorning! Could you help unlock the access for the reporting tool?",
+    "partOfSpeech": "开权限",
+    "meaning": "嘿，可以帮我开下共享文件夹的权限吗\n我能看文档但不能改。可以给我编辑权限吗？",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795394045307",
+    "word": "Manager: Hey, do you think we’ll be ready to present by Wednesday?\n​​​​You: I was actually going to ask—could we push it back to Friday? We’re still finalizing the visuals and I’d rather not rush it.\n​​​​Manager: Hmm, okay. What’s the main holdup?\n​​​You: We’re waiting on feedback from the marketing team. If they get back to us today, we’ll still need a day or two to revise.\n​​​​Manager: Fair enough. Let’s aim for Friday then. Thanks for the heads-up!\n​​​​You: Thanks! I’ll make sure everything’s polished by then.",
+    "partOfSpeech": "委婉拒绝",
+    "meaning": "Manager: Hey, do you think we’ll be ready to present by Wednesday?\n嘿，你觉得我们能在星期三之前准备好汇报吗？\n​​​​You: I was actually going to ask—could we push it back to Friday? We’re still finalizing the visuals and I’d rather not rush it.\n我正想说呢——我们可以推迟到星期五吗？我们还在做最后的视觉稿，我不太想赶工。\n​​​​Manager: Hmm, okay. What’s the main holdup?\n嗯，好吧。主要是哪里卡住了？\n​​​​You: We’re waiting on feedback from the marketing team. If they get back to us today, we’ll still need a day or two to revise.\n我们还在等市场部的反馈。如果他们今天能回复，我们也还需要一两天时间修改。\n​​​​Manager: Fair enough. Let’s aim for Friday then. Thanks for the heads-up!\n有道理，那我们就定在星期五吧。谢谢你提前说一声！\n​​​​You: Thanks! I’ll make sure everything’s polished by then.\n谢谢！我会确保到时候一切都处理得非常到位。",
+    "example": "",
+    "translation": "",
+    "audio": "media/audio/how_to_rejecte.mp3",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
     "id": "v1795393885779",
     "word": "A： Hey, just checking in — do you have any updates on the report we discussed last week? Let me know if you’re running into any issues.\nB：Thanks for following up! I’ve been working through the main sections, and I’m about 70% done at this point. I’m planning to have a full draft ready by tomorrow afternoon. I’ll make sure to send it over for your review once it’s ready.\nA：Sounds good — no rush from my side as long as we stay on track for next week's deadline. Just let me know if anything unexpected comes up, and we can figure it out together.\nB：Got it, I really appreciate your flexibility. I’ll keep pushing forward and will definitely reach out if anything blocks my progress. Thanks again for checking in!",
     "partOfSpeech": "被同事催进度",
