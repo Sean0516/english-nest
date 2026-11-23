@@ -1,5 +1,87 @@
 [
   {
+    "id": "v1795393885779",
+    "word": "A： Hey, just checking in — do you have any updates on the report we discussed last week? Let me know if you’re running into any issues.\nB：Thanks for following up! I’ve been working through the main sections, and I’m about 70% done at this point. I’m planning to have a full draft ready by tomorrow afternoon. I’ll make sure to send it over for your review once it’s ready.\nA：Sounds good — no rush from my side as long as we stay on track for next week's deadline. Just let me know if anything unexpected comes up, and we can figure it out together.\nB：Got it, I really appreciate your flexibility. I’ll keep pushing forward and will definitely reach out if anything blocks my progress. Thanks again for checking in!",
+    "partOfSpeech": "被同事催进度",
+    "meaning": "同事A：\n嘿，来确认一下，上周讨论的报告有新的进展了吗？如果有遇到什么问题也可以告诉我。\n你：\n谢谢你的跟进！我这边已经处理完大部分主要内容，目前大概完成了70%。我计划在明天下午前完成一版完整的初稿，到时候会及时发给你审阅。\n同事A：\n听起来不错～只要我们能赶上下周的截止时间，我这边就不着急。如果中间有任何突发情况，随时告诉我，我们可以一起解决。\n你：\n明白了，真的很感谢你的理解和配合。我会继续推进进度，如果有任何卡住的地方，我一定第一时间联系你。再次感谢你的跟进！",
+    "example": "Working through\n​​​​正在处理、推进中（描述当前状态）\n也可以说：working on / tackling / handling\n例句：I’m working through the final edits now.\n（我正在处理最后的编辑工作。）\nNo rush\n​​​​不着急，不催促（用于表达宽松态度）\n也可以说：take your time / no pressure / whenever you’re ready\n例句：No rush — just send it over when you’re ready.\n（不着急，准备好时再发给我。）\n​​​​Blocks my progress\n​​​​阻碍进展，影响推进（用于描述遇到障碍）\n也可以说：hold up my work / slow down progress / create bottlenecks\n例句：Let me know if anything blocks your progress.\n（如果有任何阻碍你进展的事情，请告诉我。）",
+    "translation": "",
+    "audio": "media/audio/sync_progress.mp3",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795393720599",
+    "word": "A：I wanted to update you on something important that came up this week. The client has requested a shift in project priorities, which means instead of focusing on the reporting features first, they now want us to move the dashboard redesign to the top of the list. I know this is a significant change, so I’d like to talk through how we can adjust without losing momentum.\nB：Thanks for letting me know. That’s definitely a big change, but it makes sense given the client’s needs. From a timeline perspective, we’ll have to reallocate some resources, and there may be a short delay on the reporting work, but if we realign our tasks quickly, I think we can still meet the overall delivery goals.\nA：Exactly, that’s what I was thinking too. Let’s make sure we capture this change properly in the project plan and communicate it clearly to the rest of the team, so everyone understands the revised priorities and can adapt their work accordingly.\nB：Absolutely, I’ll draft an updated plan this afternoon and circulate it for review. If we keep the communication open and stay flexible, I’m confident we can manage this transition smoothly and keep the client satisfied.",
+    "partOfSpeech": "新需求同步",
+    "meaning": "A：我需要跟你更新一件本周出现的重要情况。客户要求调整项目的优先级，这意味着我们不再是先做报表功能，而是要把仪表盘的改版放在首位。我知道这是个不小的变化，所以想和你讨论一下，我们该怎么调整，才能在不丢失推进节奏的情况下应对。\nB：谢谢你提前告知。这确实是个比较大的变动，但从客户需求的角度来看也合理。就时间安排而言，我们需要重新分配一些资源，报表功能可能会稍微推迟，但只要我们尽快调整任务，我认为还是有机会达成整体交付目标的。\nA：没错，我的想法也是这样。我们要确保把这次变更清楚地记录在项目计划里，并且把新的优先级及时传达给团队，让大家能够根据调整安排好工作。\nB：完全同意。我会在今天下午起草一版更新的计划并发给大家审阅。如果我们保持沟通顺畅，灵活应对，我有信心能顺利过渡，让客户满意。",
+    "example": "Update you on\n​​​​向你更新进展或情况（常用于开场或过渡）\n​​✅​​也可以说：give you an update / share the latest / keep you posted\n​​​​例句：I wanted to update you on the changes from the client.\n（我想跟你更新一下客户提出的变更。）\nTalk through\n​​​​把事情仔细讨论清楚（比 talk about 更深入、更系统）\n​​​​✅​​也可以说：go over / walk through / discuss in detail\n​​​​例句：Let’s talk through how we can adjust without losing momentum.\n（我们来详细讨论一下，怎么调整才能不丢失推进的节奏。）\nGiven these challenges\n​​​​考虑到这些挑战，基于这种情况\n​​✅​​也可以说：considering these issues / in light of these difficulties / with these problems in mind\n​​​​例句：Given these challenges, we may need to shift our approach.\n（考虑到这些挑战，我们可能需要改变做法。\nAdapt accordingly\n​​​​相应地调整、根据情况作出适应\n​​✅​​也可以说：adjust accordingly / respond appropriately / make suitable changes\n​​​​例句：The team will need to adapt accordingly to the new priorities.\n（团队需要根据新的优先级做出相应的调整。）\nKeep the communication open\n​​​​保持沟通畅通（强调持续交流）\n​​✅​​也可以说：maintain open dialogue / stay in touch / keep talking\n​​​​例句：If we keep the communication open, we’ll avoid misunderstandings.\n（如果我们保持沟通畅通，就能避免误会。）",
+    "translation": "",
+    "audio": "media/audio/new_require.mp3",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795393571757",
+    "word": "​​​​Check in\n中文： 询问进展 / 跟进\n用途： 指非正式地联系某人，询问某事的状态或某人的近况。\n​​✅​​也可以说： follow up / see how things are / touch base\n例句： I just wanted to quickly check in and see how things are moving along.（我只是想快速跟进一下，看看事情进展得怎么样了。）\nMoving along\n\n中文： 进展 / 推进\n用途： 形容项目或任务正在按部就班地进行中。\n​​✅​​也可以说： progressing / making headway / proceeding\n例句： See how things are moving along with the website redesign project.（看看网站重新设计项目的进展情况。）\n​​​​Need a hand with\n\n中文： 需要帮忙 / 需要协助\n用途： 表达寻求他人支持的委婉方式。\n​​✅​​也可以说： need help with / need assistance / need a lift\n例句： He might need a hand with the environment configuration.（他可能在环境配置方面需要一些帮手。）\nSync up with\n中文： 和...沟通同步\n用途： 指与某人对接信息，确保大家掌握的情况一致。\n​​✅​​也可以说： touch base with / coordinate with\n例句： I will sync up with him right after this.（会后我马上跟他对接一下。）\nStay in sync\n中文： 保持同步\n用途： 强调团队成员之间信息互通，步调一致。\n​​✅​​也可以说： stay aligned / stay on the same page\n例句： Make sure we stay in sync as we head toward the deadline.（确保我们在临近截止日期时保持信息同步。）",
+    "partOfSpeech": "询问进度",
+    "meaning": "Keep me posted\n\n中文： 随时告知我最新情况\n用途： 要求对方在事情有新进展时第一时间通知自己。\n​​✅​​也可以说： keep me updated / keep me in the loop / let me know\n例句： Perfect, keep me posted on that.（太好了，有进展随时跟我说。）",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795393076574",
+    "word": "Walking you through\n中文： 带领大家梳理/讲解\n用途： 指一步步向他人解释复杂的计划、流程或文档。\n​​✅​​也可以说： taking you through / guiding you through\n例句： I’ll be walking you through the main points of the new proposal.（我将带领大家梳理一下新方案的要点。）\nKick things off\n中文： 开始 / 启动\n用途： 形象地表示会议或项目的正式开始。\n​​✅​​也可以说： get things started / start off / commence\n例句： To kick things off, let’s look at our performance last month.（为了开始今天的议程，让我们看看上个月的表现。）\n​​​​ On the same page\n中文： 达成共识 / 目标一致\n用途： 确保所有人对某件事的理解和预期是一样的。\n​​✅​​也可以说： in agreement / aligned / seeing eye to eye\n例句： I want to make sure we’re all on the same page regarding the budget.（我想确保大家在预算方面已经达成共识。）\n​​​​ ",
+    "partOfSpeech": "介绍会议流程",
+    "meaning": "High-level overview\n中文： 高层面的概览 / 宏观总结\n用途： 指不涉及具体细节，只讨论大方向和核心要点的介绍。\n​​✅​​也可以说： big-picture summary / broad outline\n例句： I’ll give a high-level overview of our Q1 strategy first.（我先给大家做一个第一季度战略的宏观概述。）\n​​​​ ",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795392922003",
+    "word": "Alex: Alright, hey everyone, thanks for joining. I wanted to give the whole team an update on where we stand with the Mobile Banking Redesign Project as we’re officially moving into the next phase. So, umm, as you can see on the slide, we’re currently at about seventy-five percent completion overall. We’ve managed to get some major milestones behind us at this point—umm, specifically the final round of user testing and those initial high-fidelity mockups, which have already been approved. Everything is, well... I’d say it's generally on track. When we look at our current status compared to the initial OKRs, we’re actually right where we need to be on the user engagement metrics. We’ve seen some really strong progress in UI and UX optimization lately, and honestly, the feedback from the beta group has been very encouraging. Umm, moving forward, the focus for our next two-week sprint will be purely on refining the final design prototypes, with a heavy emphasis on streamlining user workflows and, you know, just removing any remaining friction or pain points before the final handoff.\nSarah: Seventy-five percent... okay. That’s a solid run-rate, Alex. I’m glad to see the engagement metrics are hitting the mark. But... I have to ask about the feedback loop. I know that was a bit of a bottleneck for the dev team earlier in the month. Is that still slowing us down, or umm, have we cleared that up?\nAlex: Right, exactly. I mean... a faster turnaround time on feedback implementation is something we’ve been actively addressing as a team. We actually implemented a new triage system last week, and it’s already helping a lot. So, while it was an issue before, I’d say we’re perfectly aligned with our delivery goals now.\nSarah: That’s reassuring to hear. Streamlining those workflows is definitely the right move for the next sprint—if the navigation isn't intuitive, the whole redesign fails. But...umm, you know,  looking ahead... any major risks on your radar that I or the rest of the leadership should be worried about?\nAlex: At this stage, I'd say umm,  I’m confident about the creative direction, but... um... we’ll be keeping a very close eye on the technical integration risks. You know, connecting the new UI to the legacy backend is always a bit tricky, and we don't want any last-minute surprises. We’ve set some new internal goals for the next two weeks specifically to mitigate that, including daily syncs with the engineering lead.\nSarah: Good. I like the proactive approach on the integration side. If that legacy system starts pushing back, let me know immediately so I can pull in more resources from the infrastructure team.\nAlex: Will do. For a more detailed breakdown—including the specific bug logs—you can find the full project report in the link I just shared in the chat.\nSarah: Perfect. I'll take a look at that after the meeting. Nice work so far, Alex.",
+    "partOfSpeech": "汇报进度",
+    "meaning": "Alex： 好了，大家好，感谢参加。随着我们正式进入下一阶段，我想给全组同步一下手机银行界面重设计项目的当前进展。\nAlex： 大家请看幻灯片——目前整个项目的整体完成度大约在 75%。到目前为止，我们已经完成了一些重要的里程碑，特别是最后一轮用户测试，以及已经通过审批的初步高保真模型设计。一切……嗯，总的来说都在计划内。对比最初的 OKR，我们在用户参与度指标上完全达到了预期。最近在 UI 和 UX 优化方面进展很大，说实话，测试组的反馈非常令人振奋。接下来两周冲刺的重点将完全放在完善最终设计原型上，我们会重点优化用户工作流，并消除交付前可能存在的摩擦或体验痛点。\nSarah： 75%……好。Alex，这个进度（Run-rate）很稳。我很高兴看到参与度指标达标了。但是……我得问问反馈循环的问题。我知道本月初这对开发团队来说是个瓶颈。现在还会拖进度吗，还是说已经解决了？\nAlex： 没错。我的意思是……缩短反馈执行的周转时间确实是我们整个团队一直在积极解决的问题。上周我们启用了一个新的分类处理系统，效果很明显。所以，虽然之前是个问题，但我觉得现在我们已经完全回到了交付轨道上。\nSarah： 听你这么说我就放心了。下个冲刺阶段重点优化工作流绝对是明智的——如果导航不够直观，整个重设计就失败了。但是……展望后续……你现在关注的风险里，有什么是我或者管理层需要担心的吗？\nAlex： 在现阶段……听着，我对创意方向很有信心，但是……嗯……我们会严密监控技术集成风险。把新 UI 接入旧的后台系统总是有点棘手，我们不希望在最后关头出现意外。未来两周我们设定了一些内部目标来降低这个风险，包括每天和工程主管进行同步。\nSarah： 好。我喜欢你在集成方面这种先发制人的做法。如果旧系统那边出问题，立刻告诉我，我可以从基础设施团队调动更多资源。\nAlex： 没问题。如果需要更详细的拆解——包括具体的 Bug 日志——你可以看我刚才发在聊天框里的完整项目报告。\nSarah： 太好了。会后我会看一下。目前为止做得不错，Alex。",
+    "example": "​​​​Where we stand with\n中文： 目前的进展 / 现状\n用途： 用于向团队或领导说明某个项目当前所处的具体位置或阶段。\n​​✅​​也可以说： the current status of / the progress on\n例句： I wanted to give an update on where we stand with the redesign project.（我想就重新设计项目的现状给大家做一个更新。）\n​​​​Feedback loop\n中文： 反馈机制 / 反馈循环\n用途： 指收集意见、进行修改、再反馈的整个往复过程。\n​​✅​​也可以说： response cycle / iterative process\n例句： The feedback loop was a bit of a bottleneck earlier this month.（本月早些时候，反馈机制有点成了进度瓶颈。）\n​​​​Cleared that up\n中文： 解决掉 / 弄清楚\n用途： 指把之前的误解、故障或积压的问题处理干净。\n​​✅​​也可以说： resolved the issue / settled the matter\n例句： Have we cleared that up, or is it still slowing us down?（我们解决那个问题了吗，还是它仍在拖慢我们的进度？）\n​​​​Sprint\n中文： 冲刺（敏捷开发术语）\n用途： 在软件开发中，指一个周期（通常为两周）的集中开发阶段。\n​​✅​​也可以说： development cycle / iteration\n例句： The focus for our next two-week sprint will be on prototypes.（我们下一个两周冲刺周期的重点将是原型。）\n​​​​Legacy backend\n中文： 遗留后端系统 / 旧系统\n用途： 技术术语，指公司已经在使用的、通常比较陈旧但核心的底层系统。\n​​✅​​也可以说： old system / existing infrastructure\n例句： Connecting the new UI to the legacy backend is tricky.（将新界面连接到旧后端系统非常棘手。）\n​​​​Daily syncs\n中文： 每日同步会\n用途： 指每天举行的简短沟通会，确保所有人进度一致。\n​​✅​​也可以说： daily stand-ups / daily check-ins\n例句： We are holding daily syncs with the engineering lead.（我们正与工程主管进行每日同步沟通。）",
+    "translation": "",
+    "audio": "media/audio/share_stand.mp3",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795392519467",
+    "word": "A：All right, I think that brings us to the end of today’s agenda. We’ve covered all the main points, clarified responsibilities, and agreed on the timeline, so I just want to thank everyone for being so engaged and thoughtful during this session.\nB：Yes, I completely agree. It was a very productive discussion, and I especially appreciate how we managed to nail down the action items in a way that leaves no confusion about who is doing what and by when.\nA：Exactly, that’s what I was hoping for. I’ll circulate the meeting notes first thing tomorrow morning, and if anyone has further input or new ideas after reflecting on today’s conversation, please feel free to drop them in the group chat so we can keep everything transparent.\nB：Sounds perfect. No additional comments from me, just wanted to say I really value how smoothly this meeting went compared to the last one, and I look forward to continuing this momentum in our next session.",
+    "partOfSpeech": "会议结束",
+    "meaning": "A：好的，我想今天的议程就到这里了。我们已经讨论完所有主要事项，明确了各自的职责，也确定了时间表，所以我想特别感谢大家在这次会议中积极参与并提出了很有价值的意见。\nB：是的，我完全同意。这次讨论非常高效，我尤其欣赏我们把行动事项梳理得非常清楚，这样大家就不会再对谁做什么、什么时候做产生任何疑惑。\nA：没错，这正是我希望的结果。我会在明天一早把会议纪要发给大家，如果有人在回顾今天的讨论后有新的想法或补充意见，也可以随时发到群聊里，这样大家都能保持信息透明。\nB：听起来很完美。我没有其他意见，只是想说这次会议比上次顺畅得多，我非常珍惜这种氛围，也很期待我们能在下次会议中继续保持这样的好势头。",
+    "example": "Brings us to the end\n​​​​表示进入会议尾声、总结阶段\n​​✅​​也可以说：wrap things up / close out / move to conclusion\n​​​​例句：That brings us to the end of today’s discussion.\n（这就把我们带到了今天讨论的尾声。）\nNail down the action items\n​​​​把行动事项落实、敲定\n​​​​✅​​也可以说：finalize tasks / confirm next steps / settle the details\n​​​​例句：We nailed down the action items before ending the call.\n（我们在会议结束前把行动事项敲定了。）\nCirculate the meeting notes\n​​​​分发会议纪要/笔记\n​​✅​​也可以说：send out the notes / share the minutes / distribute the summary\n​​​​例句：I’ll circulate the meeting notes by tomorrow morning.\n（我会在明天上午前把会议纪要发出去。）\nKeep everything transparent\n​​​​保持信息透明、让所有人都清楚\n​​✅​​也可以说：ensure visibility / keep everyone in the loop / make things clear\n​​​​例句：We want to keep everything transparent so no one feels left out.\n（我们要保持一切透明，这样没人会觉得被排除在外。）",
+    "translation": "",
+    "audio": "media/audio/meeting_ending.mp3",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
     "id": "v1795392180753",
     "word": "A：Can everyone hear me now? Perfect. Thanks, Emma, for the introduction. I’m Anna Green, I grew up here in the local community, and now I work on large-scale contracts in the communications field. I’ve been on this committee for a while, and I’m really looking forward to collaborating with all of you.\nB：That’s great, Anna, thanks for sharing.\nA：All right, let’s circle back to John. John, do we have your audio this time? … Hmm, still silent. You may want to drop out and hop back in. Just for context, John has many years of leadership experience in the tech sector and brings a valuable perspective. Hopefully we’ll get him back online soon.\nB：Yeah, classic online meeting problem — even tech leaders aren’t immune to it.\nA：Okay, next up is David. David, would you like to go ahead?\nB：Thanks. This is actually my second time attending these meetings. Funny enough, last time I joined but didn’t make it into the notes. Hopefully I’ll get counted today.\nA：Oh, we’ll make sure of it this time. Please continue.\nB：Thanks. I’m a legal advisor at a financial institution, focusing on data protection, privacy, and security. I’m delighted to join virtually, and honestly, it’s reassuring to see even experienced people struggle with these platforms. Glad to be part of this group.",
     "partOfSpeech": "轮流介绍",
