@@ -1,0 +1,20 @@
+[
+  {
+    "id": "n1",
+    "title": "A few ways to say “I think”",
+    "category": "Useful expressions",
+    "body": "## Sound more natural\n\n- **I suppose...** — 我想，大概\n- **It seems to me that...** — 在我看来\n- **As far as I can tell...** — 据我所知\n\n> I suppose we could try a different approach.",
+    "tags": [],
+    "createdAt": "2026-11-18",
+    "updatedAt": "2026-11-20"
+  },
+  {
+    "id": "n2",
+    "title": "Present perfect: life experiences",
+    "category": "Grammar",
+    "body": "## Form\n\n**have / has + past participle**\n\nUse it to talk about experiences when the exact time is not important.\n\n- I have visited London twice.\n- She has never tried sushi.",
+    "tags": [],
+    "createdAt": "2026-11-15",
+    "updatedAt": "2026-11-15"
+  }
+]

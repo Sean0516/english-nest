@@ -1,0 +1,18 @@
+[
+  {
+    "id": "l1",
+    "title": "A slow morning",
+    "audio": "",
+    "transcript": "Good morning. Take a deep breath and let the day begin slowly. The light is soft, the coffee is warm, and there is nowhere else you need to be right now.",
+    "translation": "早上好。深吸一口气，让这一天慢慢开始。阳光柔和，咖啡温热，此刻你无需赶往别处。",
+    "tags": []
+  },
+  {
+    "id": "l2",
+    "title": "The little things",
+    "audio": "",
+    "transcript": "Sometimes the best parts of a day are the little things: a kind word, a sunny window, or a familiar song on the way home.",
+    "translation": "有时，一天中最美好的部分正是那些小事：一句暖心的话、一扇洒满阳光的窗，或回家路上一首熟悉的歌。",
+    "tags": []
+  }
+]
