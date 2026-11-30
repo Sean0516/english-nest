@@ -1,0 +1,155 @@
+<div id="english-nest-preview" class="viz-dotted-background">
+  <div class="nest">
+    <header class="nest-head">
+      <div><span class="nest-brand">English Nest</span><h1>词汇与表达</h1></div>
+      <button class="nest-primary" type="button" data-add aria-expanded="false" aria-controls="nest-add">＋ 新增资料</button>
+    </header>
+    <div id="nest-add" class="nest-add" hidden>
+      <h2>新增资料</h2>
+      <div class="nest-form">
+        <label>资料类型<select data-kind><option>对话 / 模板</option><option>表达合集</option><option>单词 / 短语</option></select></label>
+        <label>主分区<select><option>项目进度与协作</option><option>开会与主持</option><option>线上会议与工具</option><option>认识同事与日常沟通</option><option>常用表达</option></select></label>
+        <label class="nest-wide"><span data-title-label>场景标题</span><input data-title-field placeholder="例如：回应同事的进度跟进"></label>
+        <label class="nest-wide"><span data-body-label>英文原文</span><textarea rows="2" data-body-field placeholder="在这里粘贴完整对话"></textarea></label>
+      </div>
+    </div>
+    <label class="nest-search"><i data-lucide="search" aria-hidden="true"></i><input data-search aria-label="搜索学习资料" placeholder="搜索英文表达、中文或场景"></label>
+    <nav class="nest-nav" aria-label="资料分区">
+      <button type="button" data-filter="all" aria-pressed="true">全部</button>
+      <button type="button" data-filter="project" aria-pressed="false">项目进度与协作</button>
+      <button type="button" data-filter="online" aria-pressed="false">线上会议与工具</button>
+    </nav>
+    <section data-group="project">
+      <h2>项目进度与协作</h2>
+      <div class="nest-list">
+        <details data-entry>
+          <summary><span><strong>询问进度与请求更新</strong><small>跟进任务、主动帮忙，以及请对方同步进展。</small></span><span class="nest-type">表达合集</span></summary>
+          <div class="nest-detail"><h3>重点表达</h3>
+            <dl><div><dt>check in</dt><dd>跟进一下</dd></div><div><dt>see how things are moving along</dt><dd>看看进展如何</dd></div><div><dt>keep me posted</dt><dd>有进展随时告诉我</dd></div></dl>
+          </div>
+        </details>
+        <details data-entry>
+          <summary><span><strong>回应同事的进度跟进</strong><small>说明报告完成度，并约定发出初稿的时间。</small></span><span class="nest-type"><i data-lucide="headphones" aria-hidden="true"></i> 有录音</span></summary>
+          <div class="nest-detail"><h3>重点表达</h3><dl><div><dt>just checking in</dt><dd>想跟进一下</dd></div><div><dt>No rush.</dt><dd>不着急。</dd></div></dl>
+            <h3>对话节选</h3><p lang="en"><b>A</b> Hey, just checking in — do you have any updates on the report we discussed last week?</p>
+            <details class="nest-translation"><summary>显示中文</summary><p>嘿，来确认一下，上周讨论的报告有新的进展了吗？</p></details>
+          </div>
+        </details>
+      </div>
+    </section>
+    <section data-group="online">
+      <h2>线上会议与工具</h2>
+      <div class="nest-list">
+        <details data-entry>
+          <summary><span><strong>屏幕共享失败与现场排查</strong><small>对方看不到共享画面，尝试重新共享。</small></span><span class="nest-type"><i data-lucide="headphones" aria-hidden="true"></i> 有录音</span></summary>
+          <div class="nest-detail"><h3>重点表达</h3><dl><div><dt>Can everyone see my screen?</dt><dd>大家能看到我的屏幕吗？</dd></div><div><dt>It’s not showing up on my end.</dt><dd>我这边看不到。</dd></div></dl>
+            <h3>对话节选</h3><p lang="en"><b>Rachel</b> Can everyone see my screen? Just wanna make sure it's working.</p><p lang="en"><b>Tom</b> Uh, not really, Rachel. It's not showing up on my end.</p>
+            <details class="nest-translation"><summary>显示中文</summary><p><b>Rachel</b> 大家能看到我的屏幕吗？确认一下。</p><p><b>Tom</b> 我这边看不到你的屏幕。</p></details>
+          </div>
+        </details>
+      </div>
+    </section>
+    <p data-empty aria-live="polite" hidden>没有找到匹配的资料。</p>
+  </div>
+</div>
+<style>
+  #english-nest-preview {
+    color-scheme: light dark;
+    --nest-bg: light-dark(#faf7f0,#201e19);
+    --nest-paper: light-dark(#fffdf8,#29261f);
+    --nest-ink: light-dark(#292d23,#eeeade);
+    --nest-sub: light-dark(#626458,#c1bbae);
+    --nest-line: light-dark(#e6dfd1,#484337);
+    --nest-soft: light-dark(#eaf0e3,#353e30);
+    --nest-green: light-dark(#34513a,#d0e6c6);
+    padding: 14px;
+    font: 14px/1.5 system-ui,sans-serif;
+    color: var(--nest-ink);
+  }
+  #english-nest-preview * { box-sizing: border-box; }
+  #english-nest-preview [hidden] { display: none !important; }
+  #english-nest-preview .nest { background: var(--nest-bg); border: 1px solid var(--nest-line); border-radius: 17px; padding: clamp(12px,4vw,28px); }
+  #english-nest-preview h1,#english-nest-preview h2,#english-nest-preview h3,#english-nest-preview p,#english-nest-preview dl { margin: 0; }
+  #english-nest-preview h1 { font-size: clamp(22px,4vw,32px); letter-spacing: -.04em; }
+  #english-nest-preview h2 { font-size: 16px; margin-bottom: 8px; }
+  #english-nest-preview h3 { font-size: 13px; margin: 9px 0 5px; }
+  #english-nest-preview .nest-brand { display: block; font: 16px Georgia,serif; color: var(--nest-green); }
+  #english-nest-preview .nest-head { display: flex; align-items: end; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  #english-nest-preview button,#english-nest-preview summary { cursor: pointer; }
+  #english-nest-preview button { font: inherit; border: 1px solid var(--nest-line); background: var(--nest-paper); color: inherit; padding: 6px 10px; border-radius: 9px; }
+  #english-nest-preview button.nest-primary,#english-nest-preview button[aria-pressed="true"] { background: var(--nest-soft); color: var(--nest-green); }
+  #english-nest-preview .nest-search { display: flex; gap: 9px; align-items: center; background: var(--nest-paper); border: 1px solid var(--nest-line); border-radius: 9px; padding: 8px 10px; margin-top: 16px; }
+  #english-nest-preview .nest-search input { border: 0; background: transparent; padding: 0; }
+  #english-nest-preview input,#english-nest-preview select,#english-nest-preview textarea { min-width: 0; width: 100%; color: inherit; font: inherit; }
+  #english-nest-preview .nest-nav { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 18px; }
+  #english-nest-preview section + section { margin-top: 16px; }
+  #english-nest-preview .nest-list { background: var(--nest-paper); border: 1px solid var(--nest-line); border-radius: 12px; }
+  #english-nest-preview [data-entry] + [data-entry] { border-top: 1px solid var(--nest-line); }
+  #english-nest-preview [data-entry] > summary { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 12px; list-style: none; }
+  #english-nest-preview [data-entry] > summary::-webkit-details-marker { display: none; }
+  #english-nest-preview [data-entry] > summary::after { content: '＋'; color: var(--nest-green); flex: none; }
+  #english-nest-preview [data-entry][open] > summary::after { content: '−'; }
+  #english-nest-preview [data-entry] > summary > span:first-child { flex: 1; min-width: 0; }
+  #english-nest-preview small { display: block; color: var(--nest-sub); margin-top: 2px; font-size: 12px; }
+  #english-nest-preview .nest-type { display: flex; align-items: center; gap: 4px; border-radius: 6px; padding: 3px 6px; background: var(--nest-soft); color: var(--nest-green); font-size: 11px; white-space: nowrap; }
+  #english-nest-preview svg { width: 14px; height: 14px; }
+  #english-nest-preview .nest-detail { border-top: 1px solid var(--nest-line); padding: 5px 12px 12px; }
+  #english-nest-preview dl > div { display: flex; flex-wrap: wrap; column-gap: 12px; margin: 3px 0; }
+  #english-nest-preview dt { font-weight: 600; overflow-wrap: anywhere; }
+  #english-nest-preview dd { margin: 0; color: var(--nest-sub); }
+  #english-nest-preview .nest-detail p + p { margin-top: 5px; }
+  #english-nest-preview .nest-translation { margin-top: 8px; }
+  #english-nest-preview .nest-translation > summary { color: var(--nest-green); font-weight: 600; }
+  #english-nest-preview .nest-add { padding: 12px; margin-top: 14px; border-radius: 10px; background: var(--nest-paper); border: 1px solid var(--nest-line); }
+  #english-nest-preview .nest-form { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(155px,100%),1fr)); gap: 8px; }
+  #english-nest-preview .nest-wide { grid-column: 1/-1; }
+  #english-nest-preview .nest-form :is(input,select,textarea) { display: block; margin-top: 3px; border: 1px solid var(--nest-line); border-radius: 7px; padding: 6px; background: var(--nest-bg); }
+  @media (pointer: coarse) { #english-nest-preview button,#english-nest-preview summary { min-height: 44px; } }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('english-nest-preview');
+    const search = root.querySelector('[data-search]');
+    const filters = [...root.querySelectorAll('[data-filter]')];
+    const groups = [...root.querySelectorAll('[data-group]')];
+    const empty = root.querySelector('[data-empty]');
+    const add = root.querySelector('[data-add]');
+    const form = root.querySelector('#nest-add');
+    const kind = root.querySelector('[data-kind]');
+    let filter = 'all';
+    function updateList() {
+      const query = search.value.trim().toLowerCase();
+      let found = false;
+      for (const group of groups) {
+        let any = false;
+        for (const entry of group.querySelectorAll('[data-entry]')) {
+          entry.hidden = !entry.textContent.toLowerCase().includes(query);
+          any ||= !entry.hidden;
+        }
+        group.hidden = !any || (filter !== 'all' && filter !== group.dataset.group);
+        found ||= !group.hidden;
+      }
+      empty.hidden = found;
+    }
+    for (const button of filters) {
+      button.addEventListener('click', () => {
+        filter = button.dataset.filter;
+        for (const peer of filters) peer.setAttribute('aria-pressed', String(peer === button));
+        updateList();
+      });
+    }
+    search.addEventListener('input', updateList);
+    add.addEventListener('click', () => {
+      form.hidden = !form.hidden;
+      add.setAttribute('aria-expanded', String(!form.hidden));
+    });
+    kind.addEventListener('change', () => {
+      const expression = kind.selectedIndex === 2;
+      const collection = kind.selectedIndex === 1;
+      root.querySelector('[data-title-label]').textContent = expression ? '英文表达' : collection ? '合集标题' : '场景标题';
+      root.querySelector('[data-title-field]').placeholder = expression ? '例如：keep me posted' : collection ? '例如：询问进度与请求更新' : '例如：回应同事的进度跟进';
+      root.querySelector('[data-body-label]').textContent = expression ? '中文释义' : collection ? '表达与释义' : '英文原文';
+      root.querySelector('[data-body-field]').placeholder = expression ? '有进展随时告诉我' : collection ? '写下要整理的表达及其释义' : '在这里粘贴完整对话';
+    });
+  })();
+</script>
