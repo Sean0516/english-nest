@@ -1,5 +1,131 @@
 [
   {
+    "id": "v1795776873829",
+    "word": "Align\nLet's make sure we're all aligned before starting the next step.\"\n在开始下一步之前，我们要确保大家的步调一致。\nWe need to make sure we're on the same page regarding the new process.\"\n我们需要确保对新的流程理解一致。\n",
+    "partOfSpeech": "",
+    "meaning": "​​Aligned在职场中，表示“保持一致”，特别是在讨论团队目标、计划或期望时",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795776775388",
+    "word": "chip in\n“If you have any ideas, feel free to jump in.”\n—— 如果你有想法，随时插话。\n​​Share your thoughts\n“Please share your thoughts on the new proposal.”",
+    "partOfSpeech": "",
+    "meaning": "If anyone has additional thoughts, feel free to chip in during the discussion.”",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795776512209",
+    "word": "A：Hi, this is Rachel from GreenTech. Can you hear me all right on your end? I know sometimes phone lines can be tricky, especially if you’re calling from home or a busy spot.\nB：Hi Rachel, yes, I can hear you clearly. I actually found a quiet corner at home so there wouldn’t be any distractions. It’s working out fine so far.\nA：Perfect, glad to hear that. So how’s your day been so far? I know for me, scheduling calls in the middle of the week can feel a bit non-stop, so I always wonder if candidates had to juggle things around just to make time for the interview.\nB：Not too bad — I kept the morning pretty open so I wouldn’t be rushing. I even had time to grab a coffee before this call, so I feel ready. Thanks for asking.",
+    "partOfSpeech": "电话面试 small talk",
+    "meaning": "A：你好，我是GreenTech的Rachel。你那边听得清楚吗？我知道有时候电话线路会有点问题，尤其是如果你在家或者比较嘈杂的地方。\nB：你好，Rachel，很清楚。我特意在家找了个安静的角落，这样不会被打扰。到目前为止一切都挺顺利的。\nA：太好了，听到这个很放心。那你今天过得怎么样？对我来说，一周中间排电话会议总觉得有点停不下来，我也很好奇候选人是不是需要挪动一些安排，才能空出时间来面试。\nB：还不错，我特意把上午的时间空出来，这样就不会太赶。甚至还有时间先去买了杯咖啡，所以现在状态挺好的。谢谢你关心。",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795776326618",
+    "word": "A：Hey, we haven’t met before, right? I’m Alex, I usually sit over by the window. You must be the new person on the team — welcome aboard! How’s your first week treating you so far?\nB：Hi Alex, nice to meet you. Yeah, I just started on Monday. Everyone’s been super welcoming, though I’m still figuring out the systems and tools we use. But overall, it’s been a smooth start.\nA：That’s great to hear. I remember when I first joined, it felt like drinking from a firehose, so don’t worry if it takes a little while to get comfortable. Have you had a chance to explore the office or connect with the rest of the team yet?\nB：A little bit, yeah. I’ve met most of the team during the project kickoff, and people have been really helpful. I’m still getting used to where everything is — like, I just found the kitchen today.",
+    "partOfSpeech": "第一次见同事",
+    "meaning": "：嗨，我们之前没见过吧？我是Alex，平时坐窗边那一排。你是新来的同事吧？欢迎加入！第一周感觉怎么样？\nB：你好，Alex，很高兴认识你。对，我周一刚入职。大家都特别热情，就是我还在熟悉公司的系统和工具。不过总体来说还挺顺利的。\nA：那挺好的。我记得我刚来的时候，感觉信息多到有点招架不住，所以别担心，适应需要点时间。你有机会转转办公室，或者跟团队的同事多接触一下吗？\nB：稍微有一点。我在项目启动会上认识了大部分同事，大家都挺帮忙的。我还在熟悉环境，比如说，今天才第一次找到茶水间。",
+    "example": "Welcome aboard\n​​​​欢迎加入团队/公司（常用在迎接新人时）\n​​✅​​也可以说：welcome to the team / glad to have you / happy you’re here\n​​​​例句：Welcome aboard, we’re excited to work with you.\n（欢迎加入，我们很期待和你一起工作。）\nHow’s your first week treating you?\n​​​​关心新人第一周的感受（口语化）\n​​✅​​也可以说：how’s your first week going? / how’s it been so far? / how are you settling in?\n​​​​例句：How’s your first week treating you? Settling in okay?\n（第一周感觉怎么样？还适应吗？）",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795776244262",
+    "word": "1️⃣​​音频中断，请求重复\n​​​​​✅​​ Sorry, I think the audio cut out for a moment during your last point. Could you repeat that?\n网络不稳定，提出问题\n​​✅​​ It seems the connection isn’t stable on my end. Could you say that again?\n​​3️⃣​​声音太小，请求调大\n​​​​​​✅​​ I’m having trouble hearing you. Is it possible to speak a bit louder?\n​​​​当对方语速太快影响理解时，这句表达既自然又礼貌。\n​​​​​​✅​​ Would you mind speaking a bit slower? I want to make sure I get everything.\n如果不确定自己听到的信息是否正确，主动提出确认。\n​​​​​​✅​​Did you mean the deadline is next Monday, or the Monday after?",
+    "partOfSpeech": "没听清请重复",
+    "meaning": "如果不想具体说明原因，直接礼貌请求重复即可。\n​​​​​​✅​​Sorry, I didn’t quite catch that. Could you say it again?",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795776100760",
+    "word": "Hey , Sorry to hear you're under the weather! Take it easy and rest up. Don't worry about_ [task]—I'll take care of it while you're off.\nLet me know if there's anything else you need or if you want updates. Get well soon, and hope to see you back soon!\nCheers, _ [Your Name]",
+    "partOfSpeech": "问候同事",
+    "meaning": "嗨 Mike，听说你身体不太舒服，！好好休息，别太勉强自己。客户提案那边你先不用担心，我来处理，你安心休养。\n如果你需要我帮忙做其他事情，或者想了解进展，随时告诉我。尽快好，期待你早点回归！",
+    "example": "Under the Weather\n中文解释：身体不适/感觉不好\n​​​​通常用于描述因生病、疲惫或心情不好而感觉不舒服的状态。\n​​✅​​​​​​I’m feeling a bit under the weather today, so I’ll work from home.\n我今天感觉有点不舒服，所以会在家工作。\n​​✅​​​​​​She’s been under the weather this week but hopes to return to work soon.\n她这周一直不太舒服，但希望很快能回到工作中。\nRest Up\n中文解释：好好休息\n​​​​用来提醒生病或疲惫的人充分休息以恢复状态。\n​​​​​​✅​​Take some time to rest up and come back when you’re feeling better.\n花点时间好好休息，等感觉好些再回来。\n​​​​​​✅​​You’ve been working nonstop—make sure to rest up this weekend.\n你一直在不停地工作，周末一定要好好休息。\nFinalizing\n中文解释：完成/敲定\n​​​​指将某件事情的最后部分完成或最终确定。\n​​​​​​✅​​We’re finalizing the report and will send it out by tomorrow.\n我们正在完成报告，明天会发送出去。\n​​​​​​✅​​She’s finalizing the agenda for next week’s meeting.\n她正在敲定下周会议的议程。\nWhile You’re Off\n中文解释：你休息/请假期间\n​​​​用于提到某人在休息、请假或不在期间发生的事情。\n​​​​​​✅​​While you’re off, we’ll ensure all your tasks are covered.\n在你休息期间，我们会确保你的任务都有人负责。\n​​​​​​✅​​Don’t worry about the project while you’re off—we’ve got it under control.\n你休息时不用担心项目，我们已经掌控好了。\nGet Well Soon\n中文解释：早日康复\n​​​​一种表达关心的句子，通常用于祝愿生病或受伤的人尽快恢复健康。\n​​​​​​✅​​Sorry to hear you’re feeling unwell—get well soon!\n听说你不舒服很遗憾，早日康复！\n​​​​​​✅​​We all miss you at work. Take care and get well soon.\n我们都很想念你，好好照顾自己，早日康复！",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795775856203",
+    "word": "Hey Mike,\nHope you're doing well! I was wondering if you have some time this week for an in-person catch-up. I think it would be helpful for us to go over ______(specific task) in person to ensure we're aligned.\nHere are a few time slots that work for me:\n_（时间1）\n_（时间2）\nLet me know if any of these work for you, or feel free to suggest another time that suits you better. Looking forward to your reply!",
+    "partOfSpeech": "约见面",
+    "meaning": "嗨 Mike，\n希望你一切都好！我在想你这周有没有时间可以线下碰个面聊一下，我们可以一起过一遍第一季度的营销策略，确保我们彼此思路一致。\n以下是我这边方便的一些时间段：\n星期三 下午 3 点到 4 点\n星期四 上午 10 点到 11 点\n你看看有没有哪个时间段适合你，或者你也可以提出一个对你来说更方便的时间。期待你的回复！",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795775000972",
+    "word": "Hey Everyone,\nI wanted to take a moment to share some of the fantastic progress our team has made recently. Over the past few weeks, we’ve seen significant improvements in several key metrics for __(specific project/task). Here are a few highlights:\n•\tWe’ve increased __(specific metric, e.g. user engagement) by __%.\n•\t__(Specific metric) is up __ points, thanks to the team’s hard work on __(related task).\n•\tOur team has also been focused on __(upcoming project/initiative), and the initial results are very promising.\nKudos to @everyone who had a hand in this!\nLooking forward to sharing even more progress soon.",
+    "partOfSpeech": "分享成果",
+    "meaning": "我想花一点时间，和大家分享一下我们团队近期取得的一些出色进展。\n在过去几周里，我们在“客户留存计划”的多个关键指标上都取得了显著提升。以下是一些亮点：\n首先，用户参与度提升了25%，这充分说明了我们优化引导流程的效果。\n此外，客户满意度得分提高了8分，这得益于团队在简化客户支持流程方面所做的努力。\n最后，我们还重点推动了新的推荐计划，初步成效非常不错——上线第一周内推荐数量就增长了15%。\n感谢每一位参与其中的同事！期待很快能和大家分享更多好消息。",
+    "example": "​​​​Fantastic\n中文解释：非常棒的/极好的\n​​​​用来表达对成果、工作或某人表现的高度赞扬，语气积极。\n​​✅​​The results from this quarter are fantastic! Well done, team.\n本季度的结果非常棒！干得好，团队。\n​​​​Significant Improvements\n中文解释：显著的改进\n​​​​指在某些领域或指标上有重要且明显的进步。\n​​✅​​The new strategy has led to significant improvements in customer retention.\n新策略在客户留存率方面取得了显著的改进。\n​​​​Key Metrics\n中文解释：关键指标\n​​​​指用来衡量项目、业务或活动表现的核心数据或参数。\n​​✅​​Let’s review the key metrics to evaluate the campaign’s success.\n我们来查看关键指标以评估活动的成功。\n​​​​Highlights\n中文解释：亮点/重点内容\n​​​​指某个任务、项目或报告中最值得注意的部分。\n​​✅​​Here are the highlights from today’s meeting for those who couldn’t attend.\n以下是今天会议的重点内容，供未能参加的人参考。",
+    "translation": "",
+    "audio": "media/audio/share_progress.m4a",
+    "video": "",
+    "phonetic": "",
+    "tags": []
+  },
+  {
+    "id": "v1795774933791",
+    "word": "Uh, it looks like my brain just froze for a moment... Let me double-check my notes right after the call, and I’ll make sure to share the details as soon as possible.\nOr I can send a quick follow-up message later today—promise it’ll be a lot more organized than my thoughts right now!",
+    "partOfSpeech": "突然断片",
+    "meaning": "呃……刚刚脑子有点当机了​​​​让我稍后开完会再确认一下笔记，我会尽快把具体信息整理出来分享给大家。\n或者我也可以稍晚一点发个跟进消息——保证比我现在的思路清晰多了！",
+    "example": "​​​​My brain froze\n中文解释：脑子卡住了/思维停止了\n​​​​通常用来描述在紧张或压力大的情况下，大脑突然短路，无法思考。\n​​✅​​When I was asked a tough question during the meeting, my brain froze.\n在会议中被问到一个难题时，我的大脑卡住了。\n​​✅​​I was about to present, but my brain froze for a second.\n我正要做演示，但我的脑子一时短路了。\n​​​​Double-check my notes\n中文解释：仔细检查我的笔记\n​​​​指为确保准确性或避免遗漏而再次核对自己的记录或信息。\n​​✅​​Let me double-check my notes before we finalize the report.\n让我再检查一下我的笔记，然后我们再定稿报告。\n​​✅​​I always double-check my notes after a meeting to ensure I didn’t miss anything important.\n会议结束后，我总是会检查笔记，以确保没有遗漏重要内容。\n​​​​A lot more organized\n中文解释：更加有条理\n​​​​用于形容工作方式、计划或系统比以前更有序、更高效。\n​​✅​​The new filing system is a lot more organized and easier to use.\n新的文件整理系统更加有条理，也更容易使用。\n​​✅​​I feel a lot more organized after decluttering my workspace.\n整理工作区域后，我觉得条理清晰多了。\n\n​​✅​​非常常用的表达，描述突然忘记自己原本要说或做的事\n例句: \"Sorry, my mind just went blank for a moment—let me check my notes and get back to you.\"\nI need a second to collect my thoughts\n中文解释：我需要一点时间整理一下思路\n​​✅​​这个说法稍微正式一些，适合在较正式的场合中使用。\n例句: \"I just need a second to collect my thoughts—let me get back to you in a moment.\"",
+    "translation": "",
+    "audio": "media/audio/_froze_for_a_moment.m4a",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
+    "id": "v1795524839059",
+    "word": "Hey team, some new feedback just came in from the client, and it might impact a few things we’re currently working on. I think it’d be helpful to do a quick sync to talk through it and realign. I’ve set up a 30-minute call for tomorrow at 2 PM—invite should be in your calendars! Nothing too formal, just want to make sure everyone’s on the same page before we move forward.\n​​​​Alex（设计师）：Hey Jamie, what’s the main thing we’re trying to sort out in the sync? Just want to prep a bit so I can bring the right stuff.\n​​​​Jamie：Good call—thanks for asking! The main goal is to go over the latest client feedback and see how it affects the design and delivery timeline. We’ll also clarify any open questions that came up during today’s async comments, and make sure everyone’s clear on action items moving forward. No need for slides or anything—just bring any updates or blockers you’ve got so we can move quickly.",
+    "partOfSpeech": "临时sync",
+    "meaning": "Jamie（项目经理）：\n嘿，大家好，\n客户那边刚刚有了一些新的反馈，可能会影响到我们现在在做的一些事情。\n我觉得我们需要快速开个小会同步一下，讨论一下这些变化，并重新对齐一下方向。\n我已经安排了明天下午2点的一个30分钟会议——大家的日历里应该已经收到邀请了！\n不会太正式，主要是想确保我们在推进之前，大家都保持一致。\n​​​​Alex（设计师）：\n嘿 Jamie，我们这次 sync 主要是要解决什么问题？我想提前准备一下，带上对的内容。\n​​​​Jamie：\n问得好，谢谢你提这个问题！\n我们这次开会的主要目标是一起过一下客户最新的反馈，看看会不会影响设计和交付的时间线。\n我们也会理清今天异步留言里提到的一些未解决问题，并确保每个人都清楚接下来要做什么。\n不需要准备PPT或其他资料——只要带上你最新的进展或者卡住的点就行，我们可以尽快推进。",
+    "example": "",
+    "translation": "",
+    "audio": "",
+    "video": "",
+    "phonetic": "",
+    "tags": [
+      "会议相关"
+    ]
+  },
+  {
     "id": "v1795394185050",
     "word": "Hey, can you give me access to the shared folder?\nI can view the doc but can’t make changes. Can you give me permission to edit?\nHey, I don’t seem to have access to the dashboard—could you check?\nMorning! Could you help unlock the access for the reporting tool?",
     "partOfSpeech": "开权限",
