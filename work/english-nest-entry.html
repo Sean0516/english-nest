@@ -1,0 +1,121 @@
+<div id="nest-entry-preview" class="viz-dotted-background">
+  <article class="entry-surface">
+    <header>
+      <div><span class="entry-brand">English Nest</span><h1>回应同事的进度跟进</h1></div>
+      <div class="entry-tabs" aria-label="查看或录入">
+        <button type="button" data-view="read" aria-pressed="true">查看详情</button>
+        <button type="button" data-view="edit" aria-pressed="false">录入格式</button>
+      </div>
+    </header>
+    <div data-panel="read">
+      <p class="entry-description">同事来问报告进度，你说明完成度，并约定发送初稿的时间。</p>
+      <div class="entry-audio"><i data-lucide="headphones" aria-hidden="true"></i><strong>原录音</strong><small>sync_progress.mp3</small></div>
+      <section>
+        <h2>正文</h2>
+        <div class="entry-dialogue" lang="en">
+          <p><b>A</b><span>Hey, just checking in — do you have any updates on the report we discussed last week?</span></p>
+          <p><b>B</b><span>Thanks for following up! I’ve been working through the main sections, and I’m about 70% done at this point.</span></p>
+        </div>
+        <details><summary>展开中文译文</summary><div class="entry-dialogue">
+          <p><b>A</b><span>嘿，来确认一下，上周讨论的报告有新的进展了吗？</span></p>
+          <p><b>B</b><span>谢谢你的跟进！我已经处理完大部分主要内容，目前大概完成了 70%。</span></p>
+        </div></details>
+      </section>
+      <section>
+        <h2>重点表达</h2>
+        <dl><div><dt>check in</dt><dd>跟进一下 · 询问进展</dd></div><div><dt>work through something</dt><dd>逐步处理某件事 · 说明当前进展</dd></div><div><dt>No rush.</dt><dd>不着急 · 给对方留出时间</dd></div></dl>
+      </section>
+    </div>
+    <div data-panel="edit" hidden>
+      <label class="entry-field">标题 <small>必填</small><input value="回应同事的进度跟进"></label>
+      <label class="entry-field">正文 <small>必填</small><textarea rows="4">A: Hey, just checking in — do you have any updates on the report we discussed last week?
+B: Thanks for following up! I’ve been working through the main sections, and I’m about 70% done at this point.</textarea></label>
+      <details>
+        <summary>中文译文 <small>选填</small></summary>
+        <label class="entry-field">译文<textarea rows="3" placeholder="可以整段粘贴，保留说话人和换行">A：嘿，来确认一下，上周讨论的报告有新的进展了吗？
+B：谢谢你的跟进！我已经处理完大部分主要内容，目前大概完成了 70%。</textarea></label>
+      </details>
+      <details>
+        <summary>重点表达 <small>选填</small></summary>
+        <div data-expressions>
+          <div class="expression-fields"><label>英文表达<input value="check in"></label><label>中文说明<input value="跟进一下 · 询问进展"></label></div>
+        </div>
+        <button type="button" data-add-expression>＋ 添加表达</button>
+      </details>
+      <details>
+        <summary>录音 <small>选填</small></summary>
+        <label class="entry-field">替换文件 <small>当前文件 sync_progress.mp3</small><input type="file" accept="audio/*"></label>
+      </details>
+    </div>
+  </article>
+</div>
+<style>
+  #nest-entry-preview {
+    color-scheme: light dark;
+    --entry-bg: light-dark(#faf7f0,#201e19);
+    --entry-paper: light-dark(#fffdf8,#29261f);
+    --entry-ink: light-dark(#292d23,#eeeade);
+    --entry-sub: light-dark(#626458,#c1bbae);
+    --entry-line: light-dark(#e6dfd1,#484337);
+    --entry-soft: light-dark(#eaf0e3,#353e30);
+    --entry-green: light-dark(#34513a,#d0e6c6);
+    padding: 12px;
+    font: 14px/1.55 system-ui,sans-serif;
+    color: var(--entry-ink);
+  }
+  #nest-entry-preview * { box-sizing: border-box; }
+  #nest-entry-preview [hidden] { display: none !important; }
+  #nest-entry-preview .entry-surface { background: var(--entry-bg); border: 1px solid var(--entry-line); border-radius: 16px; padding: clamp(12px,4vw,26px); }
+  #nest-entry-preview header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; margin-bottom: 12px; }
+  #nest-entry-preview h1,#nest-entry-preview h2,#nest-entry-preview p,#nest-entry-preview dl { margin: 0; }
+  #nest-entry-preview h1 { font-size: clamp(20px,4vw,29px); letter-spacing: -.035em; }
+  #nest-entry-preview h2 { font-size: 15px; margin-bottom: 7px; }
+  #nest-entry-preview .entry-brand { color: var(--entry-green); font: 16px Georgia,serif; }
+  #nest-entry-preview .entry-tabs { display: flex; flex-wrap: wrap; gap: 4px; border: 1px solid var(--entry-line); border-radius: 9px; padding: 3px; background: var(--entry-paper); }
+  #nest-entry-preview button { font: inherit; color: inherit; background: var(--entry-paper); border: 1px solid var(--entry-line); border-radius: 7px; padding: 5px 9px; }
+  #nest-entry-preview .entry-tabs button { border: 0; }
+  #nest-entry-preview button[aria-pressed="true"] { background: var(--entry-soft); color: var(--entry-green); }
+  #nest-entry-preview .entry-description { color: var(--entry-sub); margin-bottom: 12px; }
+  #nest-entry-preview .entry-audio { display: flex; flex-wrap: wrap; gap: 7px; align-items: center; background: var(--entry-soft); color: var(--entry-green); border-radius: 9px; padding: 9px 11px; }
+  #nest-entry-preview svg { width: 16px; height: 16px; }
+  #nest-entry-preview small { color: var(--entry-sub); font-size: 12px; }
+  #nest-entry-preview section { margin-top: 14px; }
+  #nest-entry-preview .entry-dialogue,#nest-entry-preview dl { background: var(--entry-paper); border: 1px solid var(--entry-line); border-radius: 9px; padding: 8px 11px; }
+  #nest-entry-preview .entry-dialogue p { display: grid; grid-template-columns: 21px 1fr; gap: 6px; }
+  #nest-entry-preview .entry-dialogue p + p { margin-top: 7px; }
+  #nest-entry-preview .entry-dialogue b { color: var(--entry-green); }
+  #nest-entry-preview details { margin-top: 7px; }
+  #nest-entry-preview summary { color: var(--entry-green); padding: 5px 0; }
+  #nest-entry-preview dl > div { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 8px; padding: 5px 0; }
+  #nest-entry-preview dl > div + div { border-top: 1px solid var(--entry-line); }
+  #nest-entry-preview dt { font-weight: 600; overflow-wrap: anywhere; }
+  #nest-entry-preview dd { margin: 0; color: var(--entry-sub); }
+  #nest-entry-preview .entry-field { display: block; margin: 0 0 9px; }
+  #nest-entry-preview input,#nest-entry-preview textarea { display: block; box-sizing: border-box; width: 100%; min-width: 0; font: inherit; color: inherit; background: var(--entry-paper); border: 1px solid var(--entry-line); border-radius: 7px; padding: 6px 8px; margin-top: 3px; }
+  #nest-entry-preview [data-panel="edit"] details { border-top: 1px solid var(--entry-line); padding-top: 6px; }
+  #nest-entry-preview .expression-fields { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,165px),1fr)); gap: 7px; margin-bottom: 8px; }
+  @media (pointer: coarse) { #nest-entry-preview button,#nest-entry-preview summary { min-height: 44px; } }
+</style>
+<script>
+  (() => {
+    const root = document.getElementById('nest-entry-preview');
+    const buttons = root.querySelectorAll('[data-view]');
+    const panels = root.querySelectorAll('[data-panel]');
+    for (const button of buttons) {
+      button.addEventListener('click', () => {
+        for (const peer of buttons) peer.setAttribute('aria-pressed', String(peer === button));
+        for (const panel of panels) panel.hidden = panel.dataset.panel !== button.dataset.view;
+      });
+    }
+    const expressions = root.querySelector('[data-expressions]');
+    root.querySelector('[data-add-expression]').addEventListener('click', () => {
+      const fields = expressions.firstElementChild.cloneNode(true);
+      for (const input of fields.querySelectorAll('input')) {
+        input.removeAttribute('value');
+        input.value = '';
+      }
+      expressions.append(fields);
+      fields.querySelector('input').focus();
+    });
+  })();
+</script>

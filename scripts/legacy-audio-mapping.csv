@@ -1,0 +1,137 @@
+﻿旧ID,导入来源标记,资料标题,音频文件,本地完整路径,导入后的标题,原音频文件,资料UUID,Storage路径
+v1795775000972,english-nest-json:vocabulary:v1795775000972,"Hey Everyone,
+I wanted to take a moment to share some of the fantastic progress our team has made recently. Over the past few weeks, we’ve seen significant improvements in several key metrics for __(specific project/task). Here are a few highlights:
+•	We’ve increased __(specific metric, e.g. user engagement) by __%.
+•	__(Specific metric) is up __ points, thanks to the team’s hard work on __(related task).
+•	Our team has also been focused on __(upcoming project/initiative), and the initial results are very promising.
+Kudos to @everyone who had a hand in this!
+Looking forward to sharing even more progress soon.",/media/audio/cd448128-213a-4155-8139-d09bfa0fc9d5.m4a,/Users/sean/Code/english-nest/public/media/audio/cd448128-213a-4155-8139-d09bfa0fc9d5.m4a,向团队分享近期进展,media/audio/share_progress.m4a,cd448128-213a-4155-8139-d09bfa0fc9d5,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/cd448128-213a-4155-8139-d09bfa0fc9d5.m4a
+v1795774933791,english-nest-json:vocabulary:v1795774933791,"Uh, it looks like my brain just froze for a moment... Let me double-check my notes right after the call, and I’ll make sure to share the details as soon as possible.
+Or I can send a quick follow-up message later today—promise it’ll be a lot more organized than my thoughts right now!",/media/audio/2f40e665-af58-4083-b28a-0dd7e036909b.m4a,/Users/sean/Code/english-nest/public/media/audio/2f40e665-af58-4083-b28a-0dd7e036909b.m4a,临时卡壳时如何回应,media/audio/_froze_for_a_moment.m4a,2f40e665-af58-4083-b28a-0dd7e036909b,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/2f40e665-af58-4083-b28a-0dd7e036909b.m4a
+v1795394045307,english-nest-json:vocabulary:v1795394045307,"Manager: Hey, do you think we’ll be ready to present by Wednesday?
+​​​​You: I was actually going to ask—could we push it back to Friday? We’re still finalizing the visuals and I’d rather not rush it.
+​​​​Manager: Hmm, okay. What’s the main holdup?
+​​​You: We’re waiting on feedback from the marketing team. If they get back to us today, we’ll still need a day or two to revise.
+​​​​Manager: Fair enough. Let’s aim for Friday then. Thanks for the heads-up!
+​​​​You: Thanks! I’ll make sure everything’s polished by then.",/media/audio/0789f370-cf3d-4629-907a-3e128006d1d2.mp3,/Users/sean/Code/english-nest/public/media/audio/0789f370-cf3d-4629-907a-3e128006d1d2.mp3,协商延期：将汇报推迟到周五,media/audio/how_to_rejecte.mp3,0789f370-cf3d-4629-907a-3e128006d1d2,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/0789f370-cf3d-4629-907a-3e128006d1d2.mp3
+v1795393885779,english-nest-json:vocabulary:v1795393885779,"A： Hey, just checking in — do you have any updates on the report we discussed last week? Let me know if you’re running into any issues.
+B：Thanks for following up! I’ve been working through the main sections, and I’m about 70% done at this point. I’m planning to have a full draft ready by tomorrow afternoon. I’ll make sure to send it over for your review once it’s ready.
+A：Sounds good — no rush from my side as long as we stay on track for next week's deadline. Just let me know if anything unexpected comes up, and we can figure it out together.
+B：Got it, I really appreciate your flexibility. I’ll keep pushing forward and will definitely reach out if anything blocks my progress. Thanks again for checking in!",/media/audio/f56432ed-6965-4659-861c-10dd2f38ada4.mp3,/Users/sean/Code/english-nest/public/media/audio/f56432ed-6965-4659-861c-10dd2f38ada4.mp3,跟进报告进度,media/audio/sync_progress.mp3,f56432ed-6965-4659-861c-10dd2f38ada4,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/f56432ed-6965-4659-861c-10dd2f38ada4.mp3
+v1795393720599,english-nest-json:vocabulary:v1795393720599,"A：I wanted to update you on something important that came up this week. The client has requested a shift in project priorities, which means instead of focusing on the reporting features first, they now want us to move the dashboard redesign to the top of the list. I know this is a significant change, so I’d like to talk through how we can adjust without losing momentum.
+B：Thanks for letting me know. That’s definitely a big change, but it makes sense given the client’s needs. From a timeline perspective, we’ll have to reallocate some resources, and there may be a short delay on the reporting work, but if we realign our tasks quickly, I think we can still meet the overall delivery goals.
+A：Exactly, that’s what I was thinking too. Let’s make sure we capture this change properly in the project plan and communicate it clearly to the rest of the team, so everyone understands the revised priorities and can adapt their work accordingly.
+B：Absolutely, I’ll draft an updated plan this afternoon and circulate it for review. If we keep the communication open and stay flexible, I’m confident we can manage this transition smoothly and keep the client satisfied.",/media/audio/c6494f89-0713-47ee-b0fc-60dfa8d9f5a9.mp3,/Users/sean/Code/english-nest/public/media/audio/c6494f89-0713-47ee-b0fc-60dfa8d9f5a9.mp3,同步客户需求与项目优先级变化,media/audio/new_require.mp3,c6494f89-0713-47ee-b0fc-60dfa8d9f5a9,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/c6494f89-0713-47ee-b0fc-60dfa8d9f5a9.mp3
+v1795392922003,english-nest-json:vocabulary:v1795392922003,"Alex: Alright, hey everyone, thanks for joining. I wanted to give the whole team an update on where we stand with the Mobile Banking Redesign Project as we’re officially moving into the next phase. So, umm, as you can see on the slide, we’re currently at about seventy-five percent completion overall. We’ve managed to get some major milestones behind us at this point—umm, specifically the final round of user testing and those initial high-fidelity mockups, which have already been approved. Everything is, well... I’d say it's generally on track. When we look at our current status compared to the initial OKRs, we’re actually right where we need to be on the user engagement metrics. We’ve seen some really strong progress in UI and UX optimization lately, and honestly, the feedback from the beta group has been very encouraging. Umm, moving forward, the focus for our next two-week sprint will be purely on refining the final design prototypes, with a heavy emphasis on streamlining user workflows and, you know, just removing any remaining friction or pain points before the final handoff.
+Sarah: Seventy-five percent... okay. That’s a solid run-rate, Alex. I’m glad to see the engagement metrics are hitting the mark. But... I have to ask about the feedback loop. I know that was a bit of a bottleneck for the dev team earlier in the month. Is that still slowing us down, or umm, have we cleared that up?
+Alex: Right, exactly. I mean... a faster turnaround time on feedback implementation is something we’ve been actively addressing as a team. We actually implemented a new triage system last week, and it’s already helping a lot. So, while it was an issue before, I’d say we’re perfectly aligned with our delivery goals now.
+Sarah: That’s reassuring to hear. Streamlining those workflows is definitely the right move for the next sprint—if the navigation isn't intuitive, the whole redesign fails. But...umm, you know,  looking ahead... any major risks on your radar that I or the rest of the leadership should be worried about?
+Alex: At this stage, I'd say umm,  I’m confident about the creative direction, but... um... we’ll be keeping a very close eye on the technical integration risks. You know, connecting the new UI to the legacy backend is always a bit tricky, and we don't want any last-minute surprises. We’ve set some new internal goals for the next two weeks specifically to mitigate that, including daily syncs with the engineering lead.
+Sarah: Good. I like the proactive approach on the integration side. If that legacy system starts pushing back, let me know immediately so I can pull in more resources from the infrastructure team.
+Alex: Will do. For a more detailed breakdown—including the specific bug logs—you can find the full project report in the link I just shared in the chat.
+Sarah: Perfect. I'll take a look at that after the meeting. Nice work so far, Alex.",/media/audio/f3869898-15b0-4431-98a6-837f8ed07dca.mp3,/Users/sean/Code/english-nest/public/media/audio/f3869898-15b0-4431-98a6-837f8ed07dca.mp3,项目进展汇报：Mobile Banking Redesign,media/audio/share_stand.mp3,f3869898-15b0-4431-98a6-837f8ed07dca,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/f3869898-15b0-4431-98a6-837f8ed07dca.mp3
+v1795392519467,english-nest-json:vocabulary:v1795392519467,"A：All right, I think that brings us to the end of today’s agenda. We’ve covered all the main points, clarified responsibilities, and agreed on the timeline, so I just want to thank everyone for being so engaged and thoughtful during this session.
+B：Yes, I completely agree. It was a very productive discussion, and I especially appreciate how we managed to nail down the action items in a way that leaves no confusion about who is doing what and by when.
+A：Exactly, that’s what I was hoping for. I’ll circulate the meeting notes first thing tomorrow morning, and if anyone has further input or new ideas after reflecting on today’s conversation, please feel free to drop them in the group chat so we can keep everything transparent.
+B：Sounds perfect. No additional comments from me, just wanted to say I really value how smoothly this meeting went compared to the last one, and I look forward to continuing this momentum in our next session.",/media/audio/aecd9119-449e-4151-8d93-f2f5717e511f.mp3,/Users/sean/Code/english-nest/public/media/audio/aecd9119-449e-4151-8d93-f2f5717e511f.mp3,结束会议：总结与确认后续安排,media/audio/meeting_ending.mp3,aecd9119-449e-4151-8d93-f2f5717e511f,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/aecd9119-449e-4151-8d93-f2f5717e511f.mp3
+v1795392180753,english-nest-json:vocabulary:v1795392180753,"A：Can everyone hear me now? Perfect. Thanks, Emma, for the introduction. I’m Anna Green, I grew up here in the local community, and now I work on large-scale contracts in the communications field. I’ve been on this committee for a while, and I’m really looking forward to collaborating with all of you.
+B：That’s great, Anna, thanks for sharing.
+A：All right, let’s circle back to John. John, do we have your audio this time? … Hmm, still silent. You may want to drop out and hop back in. Just for context, John has many years of leadership experience in the tech sector and brings a valuable perspective. Hopefully we’ll get him back online soon.
+B：Yeah, classic online meeting problem — even tech leaders aren’t immune to it.
+A：Okay, next up is David. David, would you like to go ahead?
+B：Thanks. This is actually my second time attending these meetings. Funny enough, last time I joined but didn’t make it into the notes. Hopefully I’ll get counted today.
+A：Oh, we’ll make sure of it this time. Please continue.
+B：Thanks. I’m a legal advisor at a financial institution, focusing on data protection, privacy, and security. I’m delighted to join virtually, and honestly, it’s reassuring to see even experienced people struggle with these platforms. Glad to be part of this group.",/media/audio/0fa94eae-a146-4285-9142-3fa8cd23d89f.mp3,/Users/sean/Code/english-nest/public/media/audio/0fa94eae-a146-4285-9142-3fa8cd23d89f.mp3,会议中介绍自己的背景与职责,media/audio/introduce_each_self.mp3,0fa94eae-a146-4285-9142-3fa8cd23d89f,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/0fa94eae-a146-4285-9142-3fa8cd23d89f.mp3
+v1795391938484,english-nest-json:vocabulary:v1795391938484,"A: Hey, we’re all set up in the meeting room—are you coming?
+我们都准备好了，就差你啦，要来吗？
+B: Yep, be right there!
+来啦，马上到！
+A: Cool, we’ll kick off in a sec.
+好，那我们马上开始。
+B: Just grabbing my laptop—don’t wait on me.
+我拿下电脑，别等我，直接开始没事！",/media/audio/05fe4a1d-3ec2-4624-804b-0cd512e403e6.mp3,/Users/sean/Code/english-nest/public/media/audio/05fe4a1d-3ec2-4624-804b-0cd512e403e6.mp3,会议开始前的简短交流,media/audio/meeting.mp3,05fe4a1d-3ec2-4624-804b-0cd512e403e6,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/05fe4a1d-3ec2-4624-804b-0cd512e403e6.mp3
+v1795391348716,english-nest-json:vocabulary:v1795391348716,"1.“Could you clarify a bit more on [某一点], especially regarding [细节]?” 
+​​✅​​Could you clarify a bit more on how this plan supports our goals, especially regarding sales growth?
+What’s the timeline for [任务], and are there any milestones we should be aware of?”
+4.“So, just to confirm, are you saying ______(复述你理解的内容)?”
+所以，为了确认一下，你是说____吗？
+​​✅​​“What’s your perspective on the risks associated with this approach?”
+这个任务的时间安排是怎样的？是否有我们需要注意的重要节点？
+​​✅​​What’s the timeline for this project, and are there any key deadlines?
+.“How do you see this impacting [某方面], particularly in terms of [具体方面]?”
+你觉得这对某个领域会有什么影响？特别是在某个具体因素方面？
+​​✅​​How do you see this impacting our budget, especially on resources?
+",/media/audio/31ebdb29-d3e1-4ca6-81ca-5cb96e7091ab.mp3,/Users/sean/Code/english-nest/public/media/audio/31ebdb29-d3e1-4ca6-81ca-5cb96e7091ab.mp3,会议提问：请求澄清与补充说明,media/audio/ask_question.mp3,31ebdb29-d3e1-4ca6-81ca-5cb96e7091ab,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/31ebdb29-d3e1-4ca6-81ca-5cb96e7091ab.mp3
+v1795350752812,english-nest-json:vocabulary:v1795350752812,"Rachel: Can everyone see my screen? Just wanna make sure it's working.
+Rachel：大家能看到我的屏幕吗？确认一下）
+Tom: Uh, not really, Rachel. It's not showing up on my end.
+（Tom：额，我这边看不到你的屏幕。）
+Rachel: Oh no, that's weird. Let me stop sharing and try again real quick. Hang on!
+Rachel：哦，不好意思，怪了，我先停止共享再试试，稍等哈！）
+Rachel (after retrying): Alright, how about now? Is it working?
+Rachel：好啦，现在呢？能看到吗？）
+Tom: Nope, it's still acting up on my end.
+（Tom：还是不行，我这边还是有问题。）
+Rachel: No worries! Let's try something else. Hey Mike, could you jump in and help share the screen for me? I'll send you the file.
+Rachel：没事！我们换个方法。Mike你能帮忙共享一下屏幕试试吗？我现在把文件发给你。）
+Mike: Sure thing, I'll pull it up.
+Mike：好的，我来打开。）
+Mike (a moment later): Got it! Sharing my screen now. Can everyone see it?
+
+Mike： 有了！我现在共享，大家能看到吗？）
+Tom: Yep, looks good on my end now.
+Tom：厉害了，我这边能看到了。）
+Rachel: Awesome. Mike, could you scroll to slide 5? That's where we left off.
+Rachel：优秀，Mike，你能调动到第5页吗？我们刚停在那。）
+Mike: Sure, one sec... Here we go! Let me know if you need me to zoom in or adjust anything.
+Mike：好了！如果需要放大或调整告诉我。）",/media/audio/95d7112e-7a4f-430e-935a-28562d0de1ff.mp3,/Users/sean/Code/english-nest/public/media/audio/95d7112e-7a4f-430e-935a-28562d0de1ff.mp3,共享屏幕：确认显示与排查问题,media/audio/share_screen.mp3,95d7112e-7a4f-430e-935a-28562d0de1ff,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/95d7112e-7a4f-430e-935a-28562d0de1ff.mp3
+v1795350464352,english-nest-json:vocabulary:v1795350464352," 1. You're on mute.
+​​​​你没有开麦
+“Hey, I think you’re on mute.”
+嘿，你可能没开麦。
+​​
+2.“There’s a bit of an echo—maybe try using headphones?”
+你好像有点回声，试试看戴耳机？
+“There’s a bit of an echo—maybe try using headphones?”
+好像有点回声，试试看戴耳机？
+​​
+3.You're breaking up. / Your audio keeps cutting out.
+​​​​你声音有点卡 / 总是断断续续
+“Sorry, you’re breaking up—could you repeat that?”
+不好意思，声音有点卡，能再说一遍吗？
+
+​​​​4. Your screen is frozen.
+​​​​你的屏幕卡住了
+“I think your screen is frozen—maybe try restarting the share?”
+你屏幕好像卡了，重开一下共享试试看？
+
+
+​​​​5. You're lagging a bit.
+​​​​你那边有点延迟
+“You’re lagging a bit—turning off the camera might help.”
+你这边有点延迟，关掉摄像头可能会好一些。",/media/audio/f378dc79-d62d-4845-a822-e7f38ab0d4dc.mp3,/Users/sean/Code/english-nest/public/media/audio/f378dc79-d62d-4845-a822-e7f38ab0d4dc.mp3,线上会议：静音、回声与连接问题,media/audio/network_issue_on_metting.mp3,f378dc79-d62d-4845-a822-e7f38ab0d4dc,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/f378dc79-d62d-4845-a822-e7f38ab0d4dc.mp3
+v1795350315221,english-nest-json:vocabulary:v1795350315221,"Before we dive into today's agenda, i'd like to quickly introduce ______(姓名), who is joining us as the ______ (职位) for this project.
+She/He will be your go-to person for any questions or concerns related to ______ (业务)
+She/He has tons of experience in ______（领域) , which will be crucial for ______（业务目标) . Very excited to have him/her on board.
+If you have any questions or need support, feel free to reach out to him/her directly, or let me know, and I'll help connect you!",/media/audio/d68d4e32-13ef-4635-b956-1dac3ab3853b.mp3,/Users/sean/Code/english-nest/public/media/audio/d68d4e32-13ef-4635-b956-1dac3ab3853b.mp3,向团队介绍新成员,media/audio/intruduce_team_member.mp3,d68d4e32-13ef-4635-b956-1dac3ab3853b,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/d68d4e32-13ef-4635-b956-1dac3ab3853b.mp3
+v2,english-nest-json:vocabulary:v2,"Good afternoon, everyone!
+The purpose of today’s meeting is to ensure we’re all aligned on the Q1 deliverables for our app redesign project.
+We’ll go over the current progress, discuss any blockers, and make sure we’re on track for our next deadline on January 15th.
+If there’s anything specific you’d like to address, feel free to bring it up during the discussion.",/media/audio/71991def-3f7e-4412-ba4d-46477f5292a8.aac,/Users/sean/Code/english-nest/public/media/audio/71991def-3f7e-4412-ba4d-46477f5292a8.aac,会议开场：对齐 Q1 项目交付,media/audio/副本audio_2d4aa19c-3ae1-4a79-abcd-15cef9dc3130.aac,71991def-3f7e-4412-ba4d-46477f5292a8,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/71991def-3f7e-4412-ba4d-46477f5292a8.aac
+v1795332213935,english-nest-json:vocabulary:v1795332213935,"Hi everyone, thanks for joining today! I hope you’re all doing well. 
+Let’s dive right in—today’s meeting is all about finalizing the Q1 marketing strategy. 
+Here’s what we’ll cover: 
+1.Reviewing the current campaign performance 
+2.Discussing budget allocation for Q1 
+3.Setting key milestones for the next month We’ll aim to wrap up by 4:00 PM, so let’s get started.",/media/audio/9077ddf5-3770-494e-b543-47b3509479b1.aac,/Users/sean/Code/english-nest/public/media/audio/9077ddf5-3770-494e-b543-47b3509479b1.aac,会议开场：Q1 营销策略与议程,media/audio/副本audio_1a05d9d9-26e7-4d6b-a224-0198edff83ef.aac,9077ddf5-3770-494e-b543-47b3509479b1,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/9077ddf5-3770-494e-b543-47b3509479b1.aac
+v3,english-nest-json:vocabulary:v3,"PM（项目经理）：Alright, let’s do a quick round of introductions before we dive in. Rachel, do you wanna go next?
+你：Sure, happy to! Hi everyone, I’m Rachel – I just joined the team this week as a content writer. Really excited to be here and to get started on the project with you all.
+A bit about my role—I’ll mainly be working on content-related tasks like user-facing copy and internal docs. I’ll also support the team with any written communication that could use a bit of polishing.
+If anyone ever needs a second pair of eyes on their content, feel free to reach out.
+Really looking forward to working with you!",/media/audio/ecdc7153-4308-444c-8d95-2f2ab653b9eb.mp3,/Users/sean/Code/english-nest/public/media/audio/ecdc7153-4308-444c-8d95-2f2ab653b9eb.mp3,新成员自我介绍：角色与职责,media/audio/introduce_your_self.mp3,ecdc7153-4308-444c-8d95-2f2ab653b9eb,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/ecdc7153-4308-444c-8d95-2f2ab653b9eb.mp3
+v1,english-nest-json:vocabulary:v1,"Hi team, great to see everyone here today!
+This is going to be a brainstorming session for increasing customer retention.
+The goal is to come up with as many ideas as possible to address low engagement in our loyalty program.
+No idea is too big or small, so feel free to think outside the box!
+To get us started, I’d like to quickly outline the context: customer retention rates have dropped by 5% over the last quarter, and we need creative ways to bring this back up.
+",/media/audio/d89515c9-7d84-44c1-a9ec-f7779f459f51.aac,/Users/sean/Code/english-nest/public/media/audio/d89515c9-7d84-44c1-a9ec-f7779f459f51.aac,头脑风暴开场：提升客户留存,media/audio/副本audio_7ecb587a-e7ad-4e75-9431-e2ed3d755d21.aac,d89515c9-7d84-44c1-a9ec-f7779f459f51,cfccd4fd-4671-4450-a005-f16d7f212712/legacy/d89515c9-7d84-44c1-a9ec-f7779f459f51.aac
