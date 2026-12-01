@@ -3,6 +3,7 @@ import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import ReactMarkdown from 'react-markdown'
 import { ArrowUpRight, BookOpen, Clapperboard, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, X } from 'lucide-react'
 import CloudEntryForm from './admin/CloudEntryForm'
+import TagManager from './admin/TagManager'
 import Pagination from './components/Pagination'
 import { deleteEntry, formats, loadEntries, mediaBucket, supabase, type CloudEntry, type MediaAsset } from './supabase'
 import type { ContentKind } from './types'
@@ -72,6 +73,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
   const [tag, setTag] = useState('')
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(5)
+  const [hideChinese, setHideChinese] = useState(false)
   const [detailId, setDetailId] = useState<string>()
   const [editor, setEditor] = useState<CloudEntry | 'new' | null>(null)
   const [deleting, setDeleting] = useState<CloudEntry>()
@@ -189,6 +191,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
           const Icon = icons[item]
           return <button key={item} className={`nav-item ${route === item ? 'active' : ''}`} onClick={() => navigate(item)}><Icon size={18}/>{kinds[item]}</button>
         })}
+        <button className={`nav-item ${route === 'tags' ? 'active' : ''}`} onClick={() => navigate('tags')}><Tags size={18}/>标签管理</button>
       </nav>
       <div className="sidebar-bottom"><button className="manage-link" onClick={() => navigate('manage')}><NotebookPen size={17}/>资料管理<ArrowUpRight size={14}/></button></div>
     </aside>
@@ -200,6 +203,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
         <button className="secondary-button" onClick={signOut}>退出登录</button>
       </header>
       <div className="content-wrap">
+        {route === 'tags' ? <TagManager client={client} ownerId={ownerId} onChanged={() => setRefresh(value => value + 1)} /> : <>
         <div className="page-intro">
           <h1>{kind ? kinds[kind] : managing ? '资料管理' : '学习资料'}</h1>
         </div>
@@ -234,6 +238,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
             })}
           </div>}
         {!loading && !loadError && <Pagination page={currentPage} pageCount={pageCount} pageSize={pageSize} onChange={setPage} onPageSizeChange={size => { setPageSize(size); setPage(1) }} />}
+        </>}
       </div>
     </main>
     {editor && <CloudEntryForm key={editor === 'new' ? 'new' : editor.id} client={client} ownerId={ownerId} kinds={kinds}
@@ -259,7 +264,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
       setDetailId(id)
       setRefresh(value => value + 1)
     }} />}
-    {detail && !deleting && <EntryDetail key={detail.id} entry={detail} getLink={getLink} close={() => setDetailId(undefined)} edit={() => edit(detail)} remove={() => askDelete(detail)} />}
+    {detail && !deleting && <EntryDetail key={detail.id} hideChinese={hideChinese} toggleChinese={() => setHideChinese(value => !value)} entry={detail} getLink={getLink} close={() => setDetailId(undefined)} />}
     {deleting && <div className="modal-backdrop">
       <section className="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="cloud-delete-title">
         <span className="confirm-icon"><Trash2 size={19}/></span>
@@ -275,8 +280,9 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
   </div>
 }
 
-function EntryDetail({ entry, getLink, close, edit, remove }: {
-  entry: CloudEntry; getLink: GetLink; close: () => void; edit: () => void; remove: () => void
+function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese }: {
+  hideChinese: boolean; toggleChinese: () => void
+  entry: CloudEntry; getLink: GetLink; close: () => void
 }) {
   const short = entry.format === 'word' || entry.format === 'phrase'
   return <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
@@ -285,23 +291,33 @@ function EntryDetail({ entry, getLink, close, edit, remove }: {
         <button className="modal-close" aria-label="关闭详情" onClick={close}><X size={19}/></button>
         <span className="eyebrow">{entry.format ? formats[entry.format] : kinds[entry.kind]}</span>
         <h2>{entry.title}</h2>
+        <button type="button" className="secondary-button study-language-toggle" onClick={toggleChinese}>
+          {hideChinese ? '显示中文' : '隐藏中文'}
+        </button>
         <div className="detail-content">
-          {entry.summary && <p>{entry.summary}</p>}
+          {entry.summary && (!hideChinese || !/\p{Script=Han}/u.test(entry.summary)) && <p>{entry.summary}</p>}
           {short && <p>{[entry.details.phonetic, entry.details.partOfSpeech].filter(Boolean).join(' · ')}</p>}
           {entry.media_assets.map(asset => <PrivateMedia key={asset.id} asset={asset} getLink={getLink} />)}
-          {entry.body && <><h3>{short ? '中文释义' : '正文'}</h3>
+          {entry.body && (!short || !hideChinese) && <><h3>{short ? '中文释义' : '英文原文'}</h3>
             {entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.body}</ReactMarkdown></article> : <p className="preline">{entry.body}</p>}</>}
-          {entry.translation && <details><summary>中文译文</summary><p className="preline">{entry.translation}</p></details>}
+          {!hideChinese && entry.translation && <section className="cloud-translation"><h3>中文译文</h3>{entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.translation}</ReactMarkdown></article> : <p className="preline">{entry.translation}</p>}</section>}
           {entry.expressions.length > 0 && <><h3>重点表达</h3><dl className="cloud-expressions">
-            {entry.expressions.map((item, index) => <div key={index}><dt>{item.english}</dt><dd>{item.meaning}
-              {item.example && <p>{item.example}</p>}{item.translation && <p>{item.translation}</p>}</dd></div>)}
+            {entry.expressions.map((item, index) => <div key={index}>
+              <dt>{item.english}</dt>
+              <dd>
+                {!hideChinese && item.meaning}
+                {item.example && <p>{item.example}</p>}
+                {!hideChinese && item.translation && <p>{item.translation}</p>}
+                {hideChinese && (item.meaning || item.translation) && <details className="study-reveal">
+                  <summary>查看释义</summary>
+                  {item.meaning && <p>{item.meaning}</p>}
+                  {item.translation && <p>{item.translation}</p>}
+                </details>}
+              </dd>
+            </div>)}
           </dl></>}
         </div>
       </section>
-      <div className="cloud-entry-actions cloud-detail-actions">
-        <button type="button" className="secondary-button" onClick={edit}><Pencil size={15}/>编辑资料</button>
-        <button type="button" className="secondary-button cloud-danger" onClick={remove}><Trash2 size={15}/>删除资料</button>
-      </div>
     </div>
   </div>
 }
@@ -309,6 +325,7 @@ function EntryDetail({ entry, getLink, close, edit, remove }: {
 function PrivateMedia({ asset, getLink }: { asset: MediaAsset; getLink: GetLink }) {
   const [link, setLink] = useState<PlaybackLink>()
   const [busy, setBusy] = useState(false)
+  const [playbackRate, setPlaybackRate] = useState(1)
   const [error, setError] = useState('')
   const player = useRef<HTMLMediaElement | null>(null)
   const position = useRef(0)
@@ -339,14 +356,25 @@ function PrivateMedia({ asset, getLink }: { asset: MediaAsset; getLink: GetLink 
     return () => media.removeEventListener('loadedmetadata', restorePosition)
   }, [link])
 
+  useEffect(() => {
+    if (player.current) player.current.playbackRate = playbackRate
+  }, [playbackRate, link])
+
   function playbackError() {
     if (link && link.expiresAt <= Date.now() + 15_000) void open(true)
     else setError('无法播放，请检查网络或文件格式。')
   }
 
-  return <div className="cloud-media">
-    {!link && <button type="button" className="secondary-button" onClick={() => open()} disabled={busy}><Play size={16}/>{busy ? '正在加载…' : asset.role === 'cover' ? '查看封面' : asset.role === 'video' ? '播放视频' : '播放音频'}</button>}
-    {link && (asset.role === 'audio' ? <audio ref={element => { player.current = element }} controls preload="none" src={link.url} onError={playbackError} onTimeUpdate={event => { position.current = event.currentTarget.currentTime }} /> :
+  return <div className={`cloud-media ${asset.role === 'audio' ? 'study-audio' : ''}`}>
+    {asset.role === 'audio' && <div className="study-audio-header">
+      <label className="study-audio-speed">
+        <select aria-label="音频播放速度" value={playbackRate} onChange={event => setPlaybackRate(Number(event.target.value))}>
+          {[0.5, 0.75, 1, 1.25, 1.5, 1.75, 2].map(rate => <option key={rate} value={rate}>{rate}×</option>)}
+        </select>
+      </label>
+    </div>}
+    {!link && <button type="button" className={asset.role === 'audio' ? 'secondary-button audio-play-icon' : 'secondary-button'} aria-label={busy ? '正在加载…' : asset.role === 'cover' ? '查看封面' : asset.role === 'video' ? '播放视频' : '播放音频'} title={busy ? '正在加载…' : asset.role === 'audio' ? '播放音频' : undefined} aria-busy={busy} onClick={() => open()} disabled={busy}><Play size={16}/>{asset.role !== 'audio' && (busy ? '正在加载…' : asset.role === 'cover' ? '查看封面' : '播放视频')}</button>}
+    {link && (asset.role === 'audio' ? <audio ref={element => { player.current = element }} controls preload="metadata" src={link.url} onRateChange={event => setPlaybackRate(event.currentTarget.playbackRate)} onLoadedMetadata={event => { event.currentTarget.playbackRate = playbackRate }} onError={playbackError} onTimeUpdate={event => { position.current = event.currentTarget.currentTime }} /> :
       asset.role === 'video' ? <video ref={element => { player.current = element }} className="detail-video" controls preload="none" src={link.url} onError={playbackError} onTimeUpdate={event => { position.current = event.currentTarget.currentTime }} /> :
       <img className="detail-video" alt={asset.original_name} src={link.url} onError={playbackError} />)}
     {error && <div className="notice warning" role="alert">{error} <button className="secondary-button" disabled={busy} onClick={() => open(true)}>重新加载</button></div>}

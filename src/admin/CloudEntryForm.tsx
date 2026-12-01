@@ -1,4 +1,4 @@
-import { useState, type FormEvent } from 'react'
+import { useEffect, useState, type FormEvent } from 'react'
 import { Save, Upload, X } from 'lucide-react'
 import type { SupabaseClient } from '@supabase/supabase-js'
 import type { ContentKind } from '../types'
@@ -19,6 +19,31 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
   onSaved: (kind: ContentKind, id: string) => void
   onAudioSaved: (id: string, audio?: MediaAsset) => void
 }) {
+  const [tags, setTags] = useState<{ id: string; name: string }[]>([])
+  const [selectedTags, setSelectedTags] = useState<string[]>(existing?.entry_tags.flatMap(link => link.tags ? [link.tags.name] : []) ?? [])
+  const [tagsLoading, setTagsLoading] = useState(true)
+  const [tagsError, setTagsError] = useState('')
+  useEffect(() => {
+    let active = true
+    async function loadTags() {
+      try {
+        const all: { id: string; name: string }[] = []
+        for (let offset = 0; ; offset += 100) {
+          const { data, error } = await client.from('tags').select('id, name').eq('owner_id', ownerId).order('name').range(offset, offset + 99)
+          if (error) throw error
+          all.push(...data)
+          if (data.length < 100) break
+        }
+        if (active) setTags(all)
+      } catch (cause) {
+        if (active) setTagsError(cause instanceof Error ? cause.message : '标签加载失败，请重新打开表单。')
+      } finally {
+        if (active) setTagsLoading(false)
+      }
+    }
+    void loadTags()
+    return () => { active = false }
+  }, [client, ownerId])
   const [kind, setKind] = useState(existing?.kind ?? initialKind)
   const [format, setFormat] = useState<EntryFormat | ''>(existing ? existing.format ?? '' : 'dialogue')
   const [expressions, setExpressions] = useState<Expression[]>(existing?.expressions ?? [])
@@ -35,7 +60,7 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
   const [audioStatus, setAudioStatus] = useState('')
   const short = kind === 'vocabulary' && (format === 'word' || format === 'phrase')
   const collection = kind === 'vocabulary' && format === 'collection'
-  const bodyLabel = short ? '中文释义' : kind === 'notes' ? '正文（Markdown）' : collection ? '原始内容或上下文' : '英文原文'
+  const bodyLabel = short ? '中文释义' : kind === 'notes' ? '英文正文（Markdown）' : '英文原文'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -73,8 +98,30 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
       }
 
       await saveEntry(client, ownerId, id, draft, revision)
-      if (revision !== undefined && (selectedAudio || removeAudio)) {
-        setRevision(revision + 1)
+      setRevision(revision === undefined ? 1 : revision + 1)
+      if (!tagsLoading && !tagsError) {
+        // Add selected links before removing deselected ones; retries are idempotent.
+        const selectedIds = tags.filter(tag => selectedTags.includes(tag.name)).map(tag => tag.id)
+        if (selectedIds.length) {
+          const { error } = await client.from('entry_tags').upsert(selectedIds.map(tag_id => ({ owner_id: ownerId, entry_id: id, tag_id })), { onConflict: 'owner_id,entry_id,tag_id', ignoreDuplicates: true })
+          if (error) throw new Error(`正文已保存，标签保存失败：${error.message}。请重试保存。`)
+        }
+        const removedIds = tags.filter(tag => !selectedTags.includes(tag.name)).map(tag => tag.id)
+        if (removedIds.length) {
+          const { error } = await client.from('entry_tags').delete().eq('owner_id', ownerId).eq('entry_id', id).in('tag_id', removedIds)
+          if (error) throw new Error(`正文已保存，标签保存失败：${error.message}。请重试保存。`)
+        }
+      }
+      if (!existing && selectedAudio) {
+        try {
+          await saveEntryAudio(client, ownerId, id, selectedAudio)
+          setCurrentAudio(selectedAudio.asset)
+          setSelectedAudio(undefined)
+        } catch (cause) {
+          throw new Error(`正文已保存，音频上传未完成：${cause instanceof Error ? cause.message : '请重试保存。'}`)
+        }
+      }
+      if (existing && revision !== undefined && (selectedAudio || removeAudio)) {
         setBodyStatus('正文已保存。音频更改等待单独保存。')
       } else {
         onSaved(draft.kind, id)
@@ -137,6 +184,7 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
         <h2 id="cloud-editor-title">{existing ? '编辑资料' : '新增资料'}</h2>
         <button type="button" className="icon-button" aria-label="关闭" onClick={close} disabled={!!busy}><X size={19}/></button>
       </div>
+      <div className="cloud-editor-scroll">
       <fieldset className="form-fields cloud-fields" disabled={!!pending || !!busy}>
         <div className="cloud-form-pair">
           <label>栏目<select value={kind} onChange={event => setKind(event.target.value as ContentKind)}>
@@ -148,12 +196,46 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
           </select></label>}
         </div>
         <label>{short ? '英文表达' : '标题'}<input name="title" defaultValue={existing?.title} placeholder={short ? '例如 keep me posted' : '例如 回应同事的进度跟进'} required /></label>
-        <label>{bodyLabel}<textarea name="body" rows={5} defaultValue={existing?.body} required={!collection} /></label>
+        <fieldset className="tag-picker">
+          <legend>标签</legend>
+          {tagsLoading ? <p role="status">正在加载标签…</p> : tagsError ? <p className="notice warning" role="alert">{tagsError}</p> : tags.length ? <div className="tag-checkboxes">
+            {tags.map(tag => <label key={tag.id}><input type="checkbox" checked={selectedTags.includes(tag.name)} onChange={event => setSelectedTags(items => event.target.checked ? [...items, tag.name] : items.filter(name => name !== tag.name))}/><span>{tag.name}</span></label>)}
+          </div> : <p>暂无标签，请先添加标签数据。</p>}
+        </fieldset>
+        <section className="cloud-audio-field" aria-label="音频">
+          <div><strong>音频</strong><small>{existing ? (
+            selectedAudio ? `待上传：${selectedAudio.file.name}。请单独保存音频。` :
+              removeAudio ? '保存音频操作后解除关联' : currentAudio?.original_name ?? '选填 · 最大 50 MB'
+          ) : selectedAudio ? `待上传：${selectedAudio.file.name}，保存资料时上传。` : '选填 · 最大 50 MB，保存资料时上传。'}</small></div>
+          <div className="cloud-audio-actions">
+            <label className="upload-button cloud-file">
+              <Upload size={15}/>{currentAudio ? '选择新音频' : '选择音频'}
+              <input type="file" accept="audio/*,.m4a,.aac,.webm" aria-label="选择音频" onClick={event => { event.currentTarget.value = '' }} onChange={event => {
+                const file = event.currentTarget.files?.[0]
+                if (file) chooseAudio(file)
+              }} />
+            </label>
+            {(selectedAudio || currentAudio) && <button type="button" className="secondary-button" onClick={() => {
+              setAudioError('')
+              setAudioStatus('')
+              if (selectedAudio) setSelectedAudio(undefined)
+              else setRemoveAudio(!removeAudio)
+            }}>{selectedAudio || removeAudio ? '撤销' : '移除音频'}</button>}
+            {existing && (selectedAudio || removeAudio) && <button type="button" className="primary-button" onClick={submitAudio}>
+              {busy === 'audio' ? '处理中…' : removeAudio ? '确认解除关联' : '上传并保存音频'}
+            </button>}
+          </div>
+          {audioError && <p className="notice warning cloud-audio-feedback" role="alert">{audioError}</p>}
+          {audioStatus && <p className="notice success cloud-audio-feedback" role="status">{audioStatus}</p>}
+        </section>
+        <div className="cloud-language-fields">
+          <label>{bodyLabel}<textarea name="body" rows={6} defaultValue={existing?.body} placeholder={short ? '填写中文释义' : '在这里填写英文内容'} required={!collection} /></label>
+          <label>{short ? '补充翻译（选填）' : '中文译文'}<textarea name="translation" rows={6} defaultValue={existing?.translation ?? ''} placeholder="在这里填写中文翻译" /></label>
+        </div>
         {kind === 'notes' && <label>分类<input name="category" defaultValue={existing?.details.category} /></label>}
-        <details className="cloud-form-section"><summary>摘要与译文 <small>选填</small></summary>
+        <details className="cloud-form-section"><summary>摘要 <small>选填</small></summary>
           <div className="cloud-form-inner">
             <label>摘要<input name="summary" defaultValue={existing?.summary ?? ''} /></label>
-            <label>{short ? '补充翻译' : '中文译文'}<textarea name="translation" rows={3} defaultValue={existing?.translation ?? ''} /></label>
           </div>
         </details>
         {short && <details className="cloud-form-section"><summary>发音与词性 <small>选填</small></summary>
@@ -171,38 +253,13 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
             <button type="button" className="secondary-button" onClick={() => setExpressions(items => [...items, { english: '', meaning: '' }])}>添加表达</button>
           </div>
         </details>
-        <section className="cloud-audio-field" aria-label="音频">
-          <div><strong>音频</strong><small>{existing ? (
-            selectedAudio ? `待上传：${selectedAudio.file.name}。请单独保存音频。` :
-              removeAudio ? '保存音频操作后解除关联' : currentAudio?.original_name ?? '选填 · 最大 50 MB'
-          ) : '先保存正文，再添加音频。'}</small></div>
-          {existing && <div className="cloud-audio-actions">
-            <label className="upload-button cloud-file">
-              <Upload size={15}/>{currentAudio ? '选择新音频' : '选择音频'}
-              <input type="file" accept="audio/*,.m4a,.aac,.webm" aria-label="选择音频" onClick={event => { event.currentTarget.value = '' }} onChange={event => {
-                const file = event.currentTarget.files?.[0]
-                if (file) chooseAudio(file)
-              }} />
-            </label>
-            {(selectedAudio || currentAudio) && <button type="button" className="secondary-button" onClick={() => {
-              setAudioError('')
-              setAudioStatus('')
-              if (selectedAudio) setSelectedAudio(undefined)
-              else setRemoveAudio(!removeAudio)
-            }}>{selectedAudio || removeAudio ? '撤销' : '移除音频'}</button>}
-            {(selectedAudio || removeAudio) && <button type="button" className="primary-button" onClick={submitAudio}>
-              {busy === 'audio' ? '处理中…' : removeAudio ? '确认解除关联' : '上传并保存音频'}
-            </button>}
-          </div>}
-          {audioError && <p className="notice warning cloud-audio-feedback" role="alert">{audioError}</p>}
-          {audioStatus && <p className="notice success cloud-audio-feedback" role="status">{audioStatus}</p>}
-        </section>
         {error && <p className="notice warning" role="alert">{error}</p>}
         {bodyStatus && <p className="notice success" role="status">{bodyStatus}</p>}
       </fieldset>
+      </div>
       <div className="form-actions">
         <button type="button" className="secondary-button" onClick={close} disabled={!!busy}>关闭</button>
-        <button type="submit" className="primary-button" disabled={!!busy}><Save size={16}/>{busy === 'body' ? '正在保存…' : pending ? '重试保存' : '保存正文'}</button>
+        <button type="submit" className="primary-button" disabled={!!busy}><Save size={16}/>{busy === 'body' ? '正在保存…' : pending ? '重试保存' : existing ? '保存正文' : '保存资料'}</button>
       </div>
     </form>
   </div>
