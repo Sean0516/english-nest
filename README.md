@@ -12,11 +12,11 @@ cp .env.example .env.local
 npm run dev
 ```
 
-Before starting Vite, fill `.env.local` with the project's URL and publishable key. Apply the database schema in `supabase/migrations/` to the selected Supabase project, create a private `english-nest-media` bucket, and create an email/password user in Supabase Auth. Open the URL printed by Vite and sign in with that user. Use **新增资料** to save the content. To attach an audio file, open **编辑资料** and choose **上传并保存音频**. Once attached, open the entry and choose **播放音频**.
+Before starting Vite, fill `.env.local` with the project's URL and publishable key. Apply the database schema in `supabase/migrations/` to the selected Supabase project, create a private `english-nest-media` bucket, and create an email/password user in Supabase Auth. Open the URL printed by Vite and sign in with that user. Each study page links to its own management page. **Manage entries** also opens the collection directory. Choose **Vocabulary**, **Listening**, **Drama**, or **Notes** to add, edit, or delete items in that collection.
 
 The files under `src/content` and `public/media` are migration inputs. This version reads its content from Supabase and excludes those files from the Vite build.
 
-Use **资料管理** or an entry's detail view to edit or delete it. Audio changes are saved from the audio section. Replacing or unlinking audio leaves the previous file in private Storage.
+Vocabulary supports words and longer expressions, Listening pairs audio with a transcript, Drama supports a video, cover image and dialogue, and Notes supports a category and Markdown. Selected files upload when creating an entry. When editing, save attachment changes from the corresponding file field. Replacing or unlinking an attachment leaves the previous file in private Storage.
 
 ## Deploy to GitHub Pages
 

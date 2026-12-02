@@ -69,11 +69,11 @@ export async function saveEntry(client: SupabaseClient, ownerId: string, id: str
   if (error) throw new Error(error.message)
 }
 
-export async function saveEntryAudio(
+export async function saveEntryMedia(
   client: SupabaseClient, ownerId: string, entryId: string,
-  audio: { asset: MediaAsset; file: File }, previous?: MediaAsset,
+  media: { asset: MediaAsset; file: File }, previous?: MediaAsset,
 ) {
-  const { asset, file } = audio
+  const { asset, file } = media
   const bucket = client.storage.from(mediaBucket)
   const { error: uploadError } = await bucket.upload(asset.object_path, file, {
     contentType: asset.mime_type, cacheControl: '60', upsert: false,
@@ -81,37 +81,37 @@ export async function saveEntryAudio(
   if (uploadError) {
     // A retry after a lost response can find the same immutable object already uploaded.
     const { data: uploaded } = await bucket.info(asset.object_path)
-    if (uploaded?.size !== asset.size_bytes) throw new Error(`Audio upload failed: ${uploadError.message}`)
+    if (uploaded?.size !== asset.size_bytes) throw new Error(`File upload failed: ${uploadError.message}`)
   }
 
   const row = { ...asset, owner_id: ownerId, entry_id: entryId }
   const assets = client.from('media_assets')
   const { data, error } = previous
     ? await assets.update(row).eq('owner_id', ownerId).eq('entry_id', entryId)
-      .eq('role', 'audio').eq('id', previous.id).eq('object_path', previous.object_path).select('id').maybeSingle()
+      .eq('role', asset.role).eq('id', previous.id).eq('object_path', previous.object_path).select('id').maybeSingle()
     : await assets.insert(row).select('id').single()
   if (data && !error) return
 
   // Check whether the association succeeded before a request failed or was retried.
   const { data: current } = await client.from('media_assets').select('id, object_path')
-    .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', 'audio').maybeSingle()
+    .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', asset.role).maybeSingle()
   if (current?.id === asset.id && current.object_path === asset.object_path) return
   if (!error || error.code === '23505') {
-    throw new Error('The audio has changed. Reopen this entry to try again.')
+    throw new Error('The attachment has changed. Reopen this entry to try again.')
   }
-  throw new Error(`Audio uploaded, but linking it to this entry failed: ${error.message}`)
+  throw new Error(`File uploaded, but linking it to this entry failed: ${error.message}`)
 }
 
-export async function unlinkEntryAudio(client: SupabaseClient, ownerId: string, entryId: string, audio: MediaAsset) {
+export async function unlinkEntryMedia(client: SupabaseClient, ownerId: string, entryId: string, asset: MediaAsset) {
   const { data, error } = await client.from('media_assets').delete()
-    .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', 'audio')
-    .eq('id', audio.id).eq('object_path', audio.object_path).select('id').maybeSingle()
+    .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', asset.role)
+    .eq('id', asset.id).eq('object_path', asset.object_path).select('id').maybeSingle()
   if (error) throw new Error(error.message)
   if (!data) {
     const { data: current, error: readError } = await client.from('media_assets').select('id')
-      .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', 'audio').maybeSingle()
+      .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', asset.role).maybeSingle()
     if (readError) throw new Error(readError.message)
-    if (current) throw new Error('The audio has changed. Reopen this entry to try again.')
+    if (current) throw new Error('The attachment has changed. Reopen this entry to try again.')
   }
 }
 

@@ -1,19 +1,13 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import ReactMarkdown from 'react-markdown'
-import { ArrowUpRight, BookOpen, Clapperboard, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
+import { ArrowUpRight, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
 import CloudEntryForm from './admin/CloudEntryForm'
 import TagManager from './admin/TagManager'
 import Pagination from './components/Pagination'
 import { deleteEntry, formats, loadEntries, mediaBucket, supabase, type CloudEntry, type MediaAsset } from './supabase'
-import type { ContentKind } from './types'
+import { collections, collectionKinds } from './collections'
 
-const kinds: Record<ContentKind, string> = {
-  vocabulary: '词汇与表达', listening: '听力', drama: '短剧', notes: '笔记',
-}
-const studyNav: Record<ContentKind, string> = { vocabulary: 'Vocabulary', listening: 'Listening', drama: 'Drama', notes: 'Notes' }
-const icons = { vocabulary: BookOpen, listening: Headphones, drama: Clapperboard, notes: NotebookPen }
-const collectionKinds = Object.keys(kinds) as ContentKind[]
 const tagNames = (entry: CloudEntry) => entry.entry_tags.flatMap(link => link.tags ? [link.tags.name] : [])
 const playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
 const readRoute = () => window.location.hash.replace(/^#\//, '') || 'home'
@@ -88,6 +82,9 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
 
   useEffect(() => {
     const changed = () => {
+      setEditor(null)
+      setDeleting(undefined)
+      setFeedback('')
       setRoute(readRoute())
       setQuery('')
       setTag('')
@@ -114,6 +111,9 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
   }, [client, ownerId, refresh])
 
   function navigate(next: string) {
+    setEditor(null)
+    setDeleting(undefined)
+    setFeedback('')
     setRoute(next)
     setQuery('')
     setTag('')
@@ -174,11 +174,13 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
     }
   }
 
-  const kind = collectionKinds.find(item => item === route)
-  const managing = route === 'manage'
-  const tags = [...new Set(entries.flatMap(tagNames))].sort()
+  const kind = collectionKinds.find(item => route === item || route === `manage/${item}`)
+  const managing = !!kind && route === `manage/${kind}`
+  const section = kind && collections[kind]
+  const scopedEntries = kind ? entries.filter(entry => entry.kind === kind) : entries
+  const tags = [...new Set(scopedEntries.flatMap(tagNames))].sort()
   const needle = query.trim().toLowerCase()
-  const filtered = entries.filter(entry => (!kind || entry.kind === kind) && (!tag || tagNames(entry).includes(tag)) &&
+  const filtered = scopedEntries.filter(entry => (!tag || tagNames(entry).includes(tag)) &&
     [entry.title, entry.summary, entry.body, entry.translation, ...entry.expressions.flatMap(item => [item.english, item.meaning, item.example, item.translation])]
       .some(value => value?.toLowerCase().includes(needle)))
   const pageCount = Math.ceil(filtered.length / pageSize)
@@ -191,8 +193,8 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
       <nav aria-label="Library">
         <button className={`nav-item ${route === 'home' ? 'active' : ''}`} onClick={() => navigate('home')}><House size={18}/>Home</button>
         {collectionKinds.map(item => {
-          const Icon = icons[item]
-          return <button key={item} className={`nav-item ${route === item ? 'active' : ''}`} onClick={() => navigate(item)}><Icon size={18}/>{studyNav[item]}</button>
+          const Icon = collections[item].icon
+          return <button key={item} className={`nav-item ${kind === item ? 'active' : ''}`} onClick={() => navigate(item)}><Icon size={18}/>{collections[item].name}</button>
         })}
         <button className={`nav-item ${route === 'tags' ? 'active' : ''}`} onClick={() => navigate('tags')}><Tags size={18}/>Manage tags</button>
       </nav>
@@ -205,36 +207,44 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
         <span className="breadcrumb">My library</span>
         <button className="secondary-button" onClick={signOut}>Sign out</button>
       </header>
-      <div className="content-wrap">
-        {route === 'tags' ? <TagManager client={client} ownerId={ownerId} onChanged={() => setRefresh(value => value + 1)} /> : <>
-        <div className="page-intro">
-          <h1>{kind ? kinds[kind] : managing ? 'Manage entries' : '学习资料'}</h1>
+      <div className={`content-wrap theme-${kind ?? 'home'}`}>
+        {authError && <p role="alert" className="notice warning">{authError}</p>}
+        {route === 'tags' ? <TagManager client={client} ownerId={ownerId} onChanged={() => setRefresh(value => value + 1)} /> : route === 'manage' ? <>
+          <div className="page-intro"><h1>Manage entries</h1></div>
+          <nav className="manager-collections" aria-label="Manage collections">
+            {collectionKinds.map(item => {
+              const { icon: Icon, name } = collections[item]
+              return <a key={item} className={`manager-collection theme-${item}`} href={`#/manage/${item}`}>
+                <Icon size={23}/><strong>{name}</strong><ArrowUpRight size={16}/>
+              </a>
+            })}
+          </nav>
+        </> : <>
+        {managing && <a className="collection-back" href="#/manage">← Manage entries</a>}
+        <div className="page-intro collection-heading">
+          <h1>{section ? <><section.icon size={24}/>{section.name}</> : '学习资料'}</h1>
+          {kind && <a className="collection-switch" href={managing ? `#/${kind}` : `#/manage/${kind}`}>
+            {managing ? 'Study' : 'Manage'} {section?.name}<ArrowUpRight size={14}/>
+          </a>}
         </div>
         <div className="collection-toolbar">
           <div className="toolbar-controls">
             <label className="search-box"><Search size={17}/><input aria-label="Search entries" placeholder="Search English, Chinese, or key expressions" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} /></label>
             {tags.length > 0 && <label className="tag-filter"><Tags size={15}/><select aria-label="Filter by tag" value={tag} onChange={event => { setTag(event.target.value); setPage(1) }}><option value="">All tags</option>{tags.map(name => <option key={name}>{name}</option>)}</select></label>}
           </div>
-          {managing && <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add entry</button>}
+          {managing && <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add</button>}
         </div>
-        {authError && <p role="alert" className="notice warning">{authError}</p>}
         {feedback && <p role="status" className="notice">{feedback}</p>}
         {loadError ? <div role="alert" className="notice warning">Could not load entries: {loadError} <button className="secondary-button" onClick={() => setRefresh(value => value + 1)}>Retry</button></div> :
           loading ? <p className="empty-state" role="status">Loading entries…</p> :
           filtered.length === 0 ? <p className="empty-state">{query || tag ? 'No matching entries.' : (managing ? 'Add your first entry to get started.' : 'No entries yet.')}</p> :
-          <div className={managing ? 'cloud-management-list' : 'vocabulary-list'}>
+          <div className={`collection-results ${managing ? 'cloud-management-list' : 'vocabulary-list'}`}>
             {filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(entry => {
-              const card = <article key={entry.id} className="vocabulary-row">
-                <button className="vocabulary-row-main" onClick={() => setDetailId(entry.id)}>
-                  <span className="vocabulary-row-top"><strong>{entry.title}</strong><span className="word-pos">{entry.format ? formats[entry.format] : studyNav[entry.kind]}</span>{entry.media_assets.some(asset => asset.role === 'audio') && <Headphones size={16} aria-label="Audio available"/>}</span>
-                  <span className="vocabulary-row-meaning">{entry.summary || entry.body.trim().slice(0, 100) || entry.expressions[0]?.meaning}</span>
-                  <span className="vocabulary-row-tags">{tagNames(entry).map(name => <span className="tag" key={name}>{name}</span>)}</span>
-                </button>
-              </article>
+              const card = <CollectionCard key={entry.id} entry={entry} open={() => setDetailId(entry.id)}/>
               return managing ? <div key={entry.id} className="cloud-managed-row">
                 {card}
                 <div className="cloud-entry-actions">
-                  <button type="button" className="secondary-button" aria-label={`Edit ${entry.title}`} onClick={() => edit(entry)}><Pencil size={15}/>Edit</button>
+                  <button type="button" className="secondary-button" aria-label={`Edit ${collections[entry.kind].item}: ${entry.title}`} onClick={() => edit(entry)}><Pencil size={15}/>Edit</button>
                   <button type="button" className="secondary-button cloud-danger" aria-label={`Delete ${entry.title}`} onClick={() => askDelete(entry)}><Trash2 size={15}/>Delete</button>
                 </div>
               </div> : card
@@ -244,27 +254,20 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
         </>}
       </div>
     </main>
-    {editor && <CloudEntryForm key={editor === 'new' ? 'new' : editor.id} client={client} ownerId={ownerId} kinds={studyNav}
-      initialKind={kind ?? 'vocabulary'} existing={editor === 'new' ? undefined : editor} close={() => {
+    {editor && managing && kind && <CloudEntryForm key={editor === 'new' ? 'new' : editor.id} client={client} ownerId={ownerId} kind={kind}
+      existing={editor === 'new' ? undefined : editor} close={() => {
         setEditor(null)
         setRefresh(value => value + 1)
-      }} onAudioSaved={(id, audio) => {
-        if (editor !== 'new') {
-          for (const asset of editor.media_assets) {
-            if (asset.role === 'audio') links.current.delete(asset.object_path)
-          }
-        }
+      }} onMediaSaved={(id, role, asset) => {
         setEntries(items => items.map(item => item.id === id
-          ? { ...item, media_assets: [...item.media_assets.filter(asset => asset.role !== 'audio'), ...(audio ? [audio] : [])] }
+          ? { ...item, media_assets: [...item.media_assets.filter(previous => previous.role !== role), ...(asset ? [asset] : [])] }
           : item))
-      }} onSaved={(savedKind, id) => {
+      }} onSaved={() => {
       setEditor(null)
-      setFeedback('Text saved.')
+      setFeedback(`${section?.name} saved.`)
       setQuery('')
       setTag('')
       setPage(1)
-      if (kind && kind !== savedKind) navigate(savedKind)
-      setDetailId(id)
       setRefresh(value => value + 1)
     }} />}
     {detail && !deleting && <EntryDetail key={detail.id} speechRate={speechRate} setSpeechRate={setSpeechRate} hideChinese={hideChinese} toggleChinese={() => setHideChinese(value => !value)} entry={detail} getLink={getLink} close={() => setDetailId(undefined)} />}
@@ -281,6 +284,32 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
       </section>
     </div>}
   </div>
+}
+
+function CollectionCard({ entry, open }: { entry: CloudEntry; open: () => void }) {
+  const { kind, details } = entry
+  const Icon = collections[kind].icon
+  const names = tagNames(entry)
+  const excerpt = entry.summary || entry.body || entry.expressions[0]?.meaning
+  const audio = entry.media_assets.find(asset => asset.role === 'audio')
+  const video = entry.media_assets.find(asset => asset.role === 'video')
+  return <article className={`vocabulary-row collection-card card-${kind} theme-${kind}`}>
+    <button className="vocabulary-row-main" onClick={open}>
+      {kind === 'drama' && <span className="film-band"><Icon size={22}/>{video?.original_name || 'Drama'}</span>}
+      {kind === 'listening' && <span className="track-icon"><Headphones size={20}/></span>}
+      <span className="card-copy">
+        {kind === 'notes' && <span className="note-byline">{details.category || 'Note'} · <time dateTime={entry.updated_at}>{new Date(entry.updated_at).toLocaleDateString()}</time></span>}
+        <span className="vocabulary-row-top"><strong>{entry.title}</strong>
+          {kind === 'vocabulary' && <span className="word-pos">{entry.format ? formats[entry.format] : 'Vocabulary'}</span>}
+          {kind === 'vocabulary' && audio && <Headphones size={15} aria-label="Audio available"/>}
+        </span>
+        {kind === 'vocabulary' && (details.phonetic || details.partOfSpeech) && <span className="card-meta">{[details.phonetic, details.partOfSpeech].filter(Boolean).join(' · ')}</span>}
+        {kind === 'listening' && audio && <span className="card-meta">{audio.original_name}</span>}
+        {excerpt && <span className="vocabulary-row-meaning">{excerpt}</span>}
+        {names.length > 0 && <span className="vocabulary-row-tags">{names.map(name => <span className="tag" key={name}>{name}</span>)}</span>}
+      </span>
+    </button>
+  </article>
 }
 
 function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speechRate, setSpeechRate }: {
@@ -356,10 +385,10 @@ function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speech
       onClick={() => active ? stopSpeech() : speak(text, key)}>{active ? <Square size={14}/> : <Volume2 size={16}/>}</button>
   }
   return <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
-    <div className="cloud-detail-shell" role="dialog" aria-modal="true" aria-label={entry.title}>
+    <div className={`cloud-detail-shell theme-${entry.kind}`} role="dialog" aria-modal="true" aria-label={entry.title}>
       <section className="detail-modal" onPlayCapture={stopSpeech}>
         <button className="modal-close" aria-label="Close details" onClick={close}><X size={19}/></button>
-        <span className="eyebrow">{entry.format ? formats[entry.format] : kinds[entry.kind]}</span>
+        <span className="eyebrow">{entry.format ? formats[entry.format] : collections[entry.kind].name}</span>
         <h2>{entry.title}{short && !hasAudio && speechButton(entry.title, 'title')}</h2>
         <div className="study-controls">
           <button type="button" className="secondary-button" onClick={toggleChinese}>
@@ -382,7 +411,7 @@ function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speech
           {entry.summary && (!hideChinese || !/\p{Script=Han}/u.test(entry.summary)) && <p>{entry.summary}</p>}
           {short && <p>{[entry.details.phonetic, entry.details.partOfSpeech].filter(Boolean).join(' · ')}</p>}
           {entry.media_assets.map(asset => <PrivateMedia key={asset.id} asset={asset} getLink={getLink} />)}
-          {entry.body && (!short || !hideChinese) && <><h3>{short ? '中文释义' : '英文原文'}{!short && entry.kind === 'vocabulary' && !hasAudio && speechButton(entry.body, 'body')}</h3>
+          {entry.body && (!short || !hideChinese) && <><h3>{short ? '中文释义' : entry.kind === 'listening' ? '英文听力原文' : entry.kind === 'drama' ? '英文台词' : '英文原文'}{!short && entry.kind === 'vocabulary' && !hasAudio && speechButton(entry.body, 'body')}</h3>
             {entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.body}</ReactMarkdown></article> : <p className="preline">{entry.body}</p>}</>}
           {!hideChinese && entry.translation && <section className="cloud-translation"><h3>中文译文</h3>{entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.translation}</ReactMarkdown></article> : <p className="preline">{entry.translation}</p>}</section>}
           {entry.expressions.length > 0 && <><h3>重点表达</h3><dl className="cloud-expressions">

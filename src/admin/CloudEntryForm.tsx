@@ -1,23 +1,32 @@
 import { useEffect, useState, type FormEvent } from 'react'
 import { Save, Upload, X } from 'lucide-react'
 import type { SupabaseClient } from '@supabase/supabase-js'
+import { collections } from '../collections'
 import type { ContentKind } from '../types'
-import { formats, saveEntry, saveEntryAudio, unlinkEntryAudio, type CloudEntry, type EntryDraft, type EntryFormat, type Expression, type MediaAsset } from '../supabase'
+import { formats, saveEntry, saveEntryMedia, unlinkEntryMedia, type CloudEntry, type EntryDraft, type EntryFormat, type Expression, type MediaAsset } from '../supabase'
 
 const audioTypes: Record<string, string> = {
   mp3: 'audio/mpeg', aac: 'audio/aac', m4a: 'audio/mp4',
   wav: 'audio/wav', ogg: 'audio/ogg', opus: 'audio/ogg', flac: 'audio/flac', webm: 'audio/webm',
 }
 
-export default function CloudEntryForm({ client, ownerId, kinds, initialKind, existing, close, onSaved, onAudioSaved }: {
+type Role = MediaAsset['role']
+type Selection = { file: File; asset: MediaAsset }
+const mediaTypes: Record<Role, Record<string, string>> = {
+  audio: audioTypes,
+  video: { mp4: 'video/mp4', webm: 'video/webm', m4v: 'video/mp4', mov: 'video/quicktime' },
+  cover: { jpg: 'image/jpeg', jpeg: 'image/jpeg', png: 'image/png', webp: 'image/webp' },
+}
+const roleLabels = { audio: 'Audio', video: 'Video', cover: 'Cover image' }
+
+export default function CloudEntryForm({ client, ownerId, kind, existing, close, onSaved, onMediaSaved }: {
   client: SupabaseClient
   ownerId: string
-  kinds: Record<ContentKind, string>
-  initialKind: ContentKind
+  kind: ContentKind
   existing?: CloudEntry
   close: () => void
-  onSaved: (kind: ContentKind, id: string) => void
-  onAudioSaved: (id: string, audio?: MediaAsset) => void
+  onSaved: () => void
+  onMediaSaved: (id: string, role: Role, asset?: MediaAsset) => void
 }) {
   const [tags, setTags] = useState<{ id: string; name: string }[]>([])
   const [selectedTags, setSelectedTags] = useState<string[]>(existing?.entry_tags.flatMap(link => link.tags ? [link.tags.name] : []) ?? [])
@@ -44,23 +53,24 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
     void loadTags()
     return () => { active = false }
   }, [client, ownerId])
-  const [kind, setKind] = useState(existing?.kind ?? initialKind)
-  const [format, setFormat] = useState<EntryFormat | ''>(existing ? existing.format ?? '' : 'dialogue')
+  const section = collections[kind]
+  const roles: Role[] = kind === 'drama' ? ['video', 'cover', 'audio'] : ['audio']
+  const [format, setFormat] = useState<EntryFormat | ''>(existing ? existing.format ?? '' : 'word')
   const [expressions, setExpressions] = useState<Expression[]>(existing?.expressions ?? [])
   const [id] = useState(() => existing?.id ?? crypto.randomUUID())
   const [revision, setRevision] = useState(existing?.revision)
   const [pending, setPending] = useState<EntryDraft>()
-  const [busy, setBusy] = useState<'body' | 'audio' | null>(null)
+  const [busy, setBusy] = useState<'body' | Role | null>(null)
   const [error, setError] = useState('')
   const [bodyStatus, setBodyStatus] = useState('')
-  const [currentAudio, setCurrentAudio] = useState(() => existing?.media_assets.find(asset => asset.role === 'audio'))
-  const [selectedAudio, setSelectedAudio] = useState<{ asset: MediaAsset; file: File }>()
-  const [removeAudio, setRemoveAudio] = useState(false)
-  const [audioError, setAudioError] = useState('')
-  const [audioStatus, setAudioStatus] = useState('')
+  const [assets, setAssets] = useState(existing?.media_assets ?? [])
+  // Undefined means unchanged; null is an explicit request to unlink a file.
+  const [changes, setChanges] = useState<Partial<Record<Role, Selection | null>>>({})
+  const [mediaError, setMediaError] = useState('')
+  const [mediaStatus, setMediaStatus] = useState('')
   const short = kind === 'vocabulary' && (format === 'word' || format === 'phrase')
   const collection = kind === 'vocabulary' && format === 'collection'
-  const bodyLabel = short ? 'Chinese meaning' : kind === 'notes' ? 'English text (Markdown)' : 'English text'
+  const bodyLabel = short ? 'Chinese meaning' : kind === 'notes' ? 'Note body (Markdown)' : kind === 'listening' ? 'English transcript' : kind === 'drama' ? 'English dialogue or subtitles' : 'English text'
 
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -112,19 +122,22 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
           if (error) throw new Error(`Text saved. Could not save tags: ${error.message}. Please try again.`)
         }
       }
-      if (!existing && selectedAudio) {
-        try {
-          await saveEntryAudio(client, ownerId, id, selectedAudio)
-          setCurrentAudio(selectedAudio.asset)
-          setSelectedAudio(undefined)
-        } catch (cause) {
-          throw new Error(`Text saved. Audio upload incomplete: ${cause instanceof Error ? cause.message : 'Please try saving again.'}`)
+      if (!existing) {
+        for (const role of roles) {
+          const selected = changes[role]
+          if (!selected) continue
+          try {
+            await saveEntryMedia(client, ownerId, id, selected)
+            setChanges(previous => ({ ...previous, [role]: undefined }))
+          } catch (cause) {
+            throw new Error(`Text saved. Could not save ${role}: ${cause instanceof Error ? cause.message : 'Please try again.'}`)
+          }
         }
       }
-      if (existing && revision !== undefined && (selectedAudio || removeAudio)) {
-        setBodyStatus('Text saved. Save your audio changes separately.')
+      if (existing && roles.some(role => changes[role] !== undefined)) {
+        setBodyStatus('Text saved. Save your attachment changes separately.')
       } else {
-        onSaved(draft.kind, id)
+        onSaved()
       }
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save. Please try again.')
@@ -133,106 +146,103 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
     }
   }
 
-  function chooseAudio(file: File) {
-    setAudioError('')
-    setAudioStatus('')
+  function chooseFile(role: Role, file: File) {
+    setMediaError('')
+    setMediaStatus('')
     const ext = file.name.toLowerCase().split('.').pop() ?? ''
-    const mimeType = audioTypes[ext]
+    const mimeType = mediaTypes[role][ext]
     if (!mimeType || file.size <= 0 || file.size > 50_000_000) {
-      setSelectedAudio(undefined)
-      setRemoveAudio(false)
-      setAudioError('Choose a nonempty MP3, AAC, M4A, WAV, OGG, Opus, FLAC, or WebM file up to 50 MB.')
+      setChanges(previous => ({ ...previous, [role]: undefined }))
+      setMediaError(`Choose a nonempty ${role} file up to 50 MB (${Object.keys(mediaTypes[role]).join(', ')}).`)
       return
     }
     const assetId = crypto.randomUUID()
-    setSelectedAudio({ file, asset: {
-      id: assetId, role: 'audio', object_path: `${ownerId}/${assetId}.${ext}`,
+    const asset = {
+      id: assetId, role, object_path: `${ownerId}/${assetId}.${ext}`,
       original_name: file.name, mime_type: mimeType, size_bytes: file.size,
-    } })
-    setRemoveAudio(false)
+    }
+    setChanges(previous => ({ ...previous, [role]: { file, asset } }))
   }
 
-  async function submitAudio() {
-    if (!existing || busy || (!selectedAudio && !(removeAudio && currentAudio))) return
-    setBusy('audio')
-    setAudioError('')
-    setAudioStatus('')
+  async function submitMedia(role: Role) {
+    const change = changes[role]
+    if (!existing || busy || change === undefined) return
+    const current = assets.find(asset => asset.role === role)
+    setBusy(role)
+    setMediaError('')
+    setMediaStatus('')
     try {
-      if (selectedAudio) {
-        await saveEntryAudio(client, ownerId, id, selectedAudio, currentAudio)
-        setCurrentAudio(selectedAudio.asset)
-        onAudioSaved(id, selectedAudio.asset)
-        setAudioStatus('Audio saved.')
-      } else if (currentAudio) {
-        await unlinkEntryAudio(client, ownerId, id, currentAudio)
-        setCurrentAudio(undefined)
-        onAudioSaved(id)
-        setAudioStatus('Audio removed from this entry.')
-      }
-      setSelectedAudio(undefined)
-      setRemoveAudio(false)
+      if (change) await saveEntryMedia(client, ownerId, id, change, current)
+      else if (current) await unlinkEntryMedia(client, ownerId, id, current)
+      setAssets(previous => [...previous.filter(asset => asset.role !== role), ...(change ? [change.asset] : [])])
+      onMediaSaved(id, role, change?.asset)
+      setMediaStatus(`${roleLabels[role]} ${change ? 'saved' : 'removed'}.`)
+      setChanges(previous => ({ ...previous, [role]: undefined }))
     } catch (cause) {
-      setAudioError(cause instanceof Error ? cause.message : 'Could not save audio. Please try again.')
+      setMediaError(cause instanceof Error ? cause.message : 'Could not save the attachment. Please try again.')
     } finally {
       setBusy(null)
     }
   }
 
+  const attachments = <div className="attachment-fields">
+    {roles.map(role => {
+      const current = assets.find(asset => asset.role === role)
+      const change = changes[role]
+      return <section className="cloud-audio-field" key={role} aria-label={roleLabels[role]}>
+        <div><strong>{roleLabels[role]}</strong><small>{change?.file.name ?? (change === null ? 'Ready to remove' : current?.original_name ?? 'Optional · Up to 50 MB')}</small></div>
+        <div className="cloud-audio-actions">
+          <label className="upload-button cloud-file"><Upload size={15}/>Choose {role}
+            <input type="file" aria-label={`Choose ${role}`} accept={Object.keys(mediaTypes[role]).map(ext => `.${ext}`).join(',')}
+              onChange={event => {
+                const file = event.target.files?.[0]
+                if (file) chooseFile(role, file)
+                event.target.value = ''
+              }}/>
+          </label>
+          {(current || change) && <button type="button" className="secondary-button" onClick={() => {
+            setMediaError('')
+            setMediaStatus('')
+            setChanges(previous => ({ ...previous, [role]: change === undefined ? null : undefined }))
+          }}>{change === undefined ? `Remove ${role}` : 'Undo'}</button>}
+          {existing && change !== undefined && <button type="button" className="primary-button" onClick={() => submitMedia(role)}>
+            {change ? `Save ${role}` : 'Confirm removal'}
+          </button>}
+        </div>
+      </section>
+    })}
+    {mediaError && <p className="notice warning" role="alert">{mediaError}</p>}
+    {mediaStatus && <p className="notice success" role="status">{mediaStatus}</p>}
+  </div>
+
   return <div className="modal-backdrop cloud-editor-backdrop">
-    <form className="edit-modal cloud-editor" role="dialog" aria-modal="true" aria-labelledby="cloud-editor-title" onSubmit={submit}>
+    <form className={`edit-modal cloud-editor theme-${kind}`} role="dialog" aria-modal="true" aria-labelledby="cloud-editor-title" onSubmit={submit}>
       <div className="edit-head">
-        <h2 id="cloud-editor-title">{existing ? 'Edit entry' : 'Add entry'}</h2>
+        <h2 id="cloud-editor-title"><section.icon size={21}/>{existing ? 'Edit' : 'Add'} {section.item}</h2>
         <button type="button" className="icon-button" aria-label="Close" onClick={close} disabled={!!busy}><X size={19}/></button>
       </div>
       <div className="cloud-editor-scroll">
       <fieldset className="form-fields cloud-fields" disabled={!!pending || !!busy}>
-        <div className="cloud-form-pair">
-          <label>Section<select value={kind} onChange={event => setKind(event.target.value as ContentKind)}>
-            {Object.entries(kinds).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select></label>
-          {kind === 'vocabulary' && <label>Format<select value={format} onChange={event => setFormat(event.target.value as EntryFormat | '')}>
-            {existing && !existing.format && <option value="">Uncategorized</option>}
-            {Object.entries(formats).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-          </select></label>}
-        </div>
-        <label>{short ? 'English expression' : 'Title'}<input name="title" defaultValue={existing?.title} placeholder={short ? 'e.g. keep me posted' : 'e.g. Responding to a progress update'} required /></label>
+        {kind === 'vocabulary' && <label>Format<select value={format} onChange={event => setFormat(event.target.value as EntryFormat | '')}>
+          {existing && !existing.format && <option value="">Uncategorized</option>}
+          {Object.entries(formats).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+        </select></label>}
+        <label>{short ? 'English expression' : 'Title'}{kind === 'vocabulary'
+          ? <textarea name="title" rows={2} defaultValue={existing?.title} placeholder={short ? 'e.g. keep me posted' : undefined} required/>
+          : <input name="title" defaultValue={existing?.title} required/>}</label>
+        {kind === 'notes' && <label>Category<input name="category" defaultValue={existing?.details.category} /></label>}
+        {(kind === 'listening' || kind === 'drama') && attachments}
         <fieldset className="tag-picker">
           <legend>Tags</legend>
           {tagsLoading ? <p role="status">Loading tags…</p> : tagsError ? <p className="notice warning" role="alert">{tagsError}</p> : tags.length ? <div className="tag-checkboxes">
             {tags.map(tag => <label key={tag.id}><input type="checkbox" checked={selectedTags.includes(tag.name)} onChange={event => setSelectedTags(items => event.target.checked ? [...items, tag.name] : items.filter(name => name !== tag.name))}/><span>{tag.name}</span></label>)}
           </div> : <p>Create a tag in Manage tags first.</p>}
         </fieldset>
-        <section className="cloud-audio-field" aria-label="Audio">
-          <div><strong>Audio</strong><small>{existing ? (
-            selectedAudio ? `Ready to upload: ${selectedAudio.file.name}. Save audio separately.` :
-              removeAudio ? 'Save to remove the audio from this entry' : currentAudio?.original_name ?? 'Optional · Up to 50 MB'
-          ) : selectedAudio ? `Ready to upload: ${selectedAudio.file.name}. Uploads when you save the entry.` : 'Optional · Up to 50 MB. Uploads when you save the entry.'}</small></div>
-          <div className="cloud-audio-actions">
-            <label className="upload-button cloud-file">
-              <Upload size={15}/>{currentAudio ? 'Choose replacement audio' : 'Choose audio'}
-              <input type="file" accept="audio/*,.m4a,.aac,.webm" aria-label="Choose audio" onClick={event => { event.currentTarget.value = '' }} onChange={event => {
-                const file = event.currentTarget.files?.[0]
-                if (file) chooseAudio(file)
-              }} />
-            </label>
-            {(selectedAudio || currentAudio) && <button type="button" className="secondary-button" onClick={() => {
-              setAudioError('')
-              setAudioStatus('')
-              if (selectedAudio) setSelectedAudio(undefined)
-              else setRemoveAudio(!removeAudio)
-            }}>{selectedAudio || removeAudio ? 'Undo' : 'Remove audio'}</button>}
-            {existing && (selectedAudio || removeAudio) && <button type="button" className="primary-button" onClick={submitAudio}>
-              {busy === 'audio' ? 'Working…' : removeAudio ? 'Confirm removal' : 'Upload and save audio'}
-            </button>}
-          </div>
-          {audioError && <p className="notice warning cloud-audio-feedback" role="alert">{audioError}</p>}
-          {audioStatus && <p className="notice success cloud-audio-feedback" role="status">{audioStatus}</p>}
-        </section>
         <div className="cloud-language-fields">
           <label>{bodyLabel}<textarea name="body" rows={6} defaultValue={existing?.body} placeholder={short ? 'Enter the Chinese meaning' : 'Enter the English text'} required={!collection} /></label>
           <label>{short ? 'Additional translation (optional)' : 'Chinese translation'}<textarea name="translation" rows={6} defaultValue={existing?.translation ?? ''} placeholder="Enter the Chinese translation" /></label>
         </div>
-        {kind === 'notes' && <label>Category<input name="category" defaultValue={existing?.details.category} /></label>}
+        {(kind === 'vocabulary' || kind === 'notes') && attachments}
         <details className="cloud-form-section"><summary>Summary <small>Optional</small></summary>
           <div className="cloud-form-inner">
             <label>Summary<input name="summary" defaultValue={existing?.summary ?? ''} /></label>
@@ -259,7 +269,7 @@ export default function CloudEntryForm({ client, ownerId, kinds, initialKind, ex
       </div>
       <div className="form-actions">
         <button type="button" className="secondary-button" onClick={close} disabled={!!busy}>Close</button>
-        <button type="submit" className="primary-button" disabled={!!busy}><Save size={16}/>{busy === 'body' ? 'Saving…' : pending ? 'Retry save' : existing ? 'Save text' : 'Save entry'}</button>
+        <button type="submit" className="primary-button" disabled={!!busy}><Save size={16}/>{busy === 'body' ? 'Saving…' : pending ? 'Retry save' : existing ? 'Save text' : `Save ${section.item}`}</button>
       </div>
     </form>
   </div>

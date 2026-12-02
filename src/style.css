@@ -189,3 +189,49 @@
 
 .speech-button { display: inline-grid; place-items: center; vertical-align: middle; margin-inline-start: 8px; width: 34px; height: 34px; border: 0; border-radius: 50%; background: #edf1e8; color: #526c50; cursor: pointer; }
 .speech-button:hover, .speech-button[aria-pressed=true] { background: #dce7d7; }
+/* Collection navigation, lists and editors */
+.theme-vocabulary { --ink: #456347; --wash: #eaf0e6; }
+.theme-listening { --ink: #87572e; --wash: #f7ebdd; }
+.theme-drama { --ink: #335e70; --wash: #e6eff3; }
+.theme-notes { --ink: #79556b; --wash: #f4eaf0; }
+.manager-collections { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.manager-collection, .collection-switch { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.manager-collection { padding: 24px; background: var(--wash); border-radius: 12px; }
+.manager-collection > svg:last-child { margin-left: auto; }
+.collection-back, .collection-switch { font-size: 13px; }
+.collection-back { color: #526254; }
+.collection-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.collection-heading h1, .cloud-editor .edit-head h2 { display: flex; align-items: center; gap: 12px; }
+.collection-heading h1 svg, .cloud-editor .edit-head h2 svg { flex: none; color: var(--ink); }
+.collection-switch { border-radius: 8px; padding: 9px 12px; background: var(--wash); }
+.collection-back:hover, .collection-switch:hover, .manager-collection:hover strong { text-decoration: underline; }
+.collection-toolbar .primary-button, .cloud-editor .primary-button { background: var(--ink, #5f7963); }
+.collection-toolbar .search-box { max-width: 100%; }
+.collection-toolbar .toolbar-controls { min-width: 0; }
+.collection-card .card-copy { display: block; min-width: 0; }
+.collection-card .card-meta, .note-byline { display: block; margin: 4px 0; color: var(--ink); font-size: 11px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+.card-listening .vocabulary-row-main { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 14px; }
+.track-icon { width: 42px; height: 42px; border-radius: 50%; background: var(--wash); color: var(--ink); display: grid; place-items: center; }
+.theme-drama .collection-results { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; border: 0; background: none; }
+.theme-drama .cloud-managed-row { display: flex; flex-direction: column; align-items: stretch; justify-content: space-between; }
+.collection-results .card-drama { overflow: hidden; border: 1px solid #d6e2e7; border-radius: 12px; padding: 0; background: #fff; }
+.film-band { display: flex; align-items: center; gap: 10px; background: var(--wash); color: var(--ink); padding: 14px 16px; overflow-wrap: anywhere; font-size: 12px; }
+.film-band svg { flex: none; }
+.card-drama .card-copy, .card-notes .card-copy { padding: 14px 16px; }
+.theme-notes .collection-results { display: grid; gap: 10px; border: 0; background: none; }
+.collection-results .card-notes { padding: 0; border: 1px solid #e8e0e4; border-inline-start: 3px solid #b894aa; background: #fffdfa; border-radius: 8px; }
+.card-notes .vocabulary-row-top strong { font-family: Georgia, 'Songti SC', serif; font-size: 16px; }
+.cloud-editor .edit-head { background: var(--wash); }
+.attachment-fields { display: grid; gap: 10px; }
+.cloud-editor.theme-notes .cloud-language-fields { grid-template-columns: minmax(0, 1fr); }
+.cloud-editor.theme-vocabulary textarea[name=title] { min-height: 84px; }
+.cloud-detail-shell .eyebrow { color: var(--ink); }
+.cloud-detail-shell.theme-drama .detail-video { width: 100%; background: #20343d; }
+.cloud-detail-shell.theme-notes .markdown { max-width: 68ch; }
+@media (max-width: 640px) {
+  .manager-collections, .theme-drama .collection-results { grid-template-columns: minmax(0, 1fr); }
+  .manager-collection { padding: 18px; }
+  .collection-heading h1 { font-size: 30px; }
+  .collection-toolbar { flex-wrap: wrap; }
+  .collection-toolbar .search-box { width: auto; }
+}
