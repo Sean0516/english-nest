@@ -7,7 +7,7 @@ const key = import.meta.env.VITE_SUPABASE_PUBLISHABLE_KEY
 export const supabase = url && key ? createClient(url, key) : null
 export const mediaBucket = 'english-nest-media'
 export const formats = {
-  word: '单词', phrase: '短语', collection: '表达合集', dialogue: '对话', template: '模板',
+  word: 'Word', phrase: 'Phrase', collection: 'Expression collection', dialogue: 'Dialogue', template: 'Template',
 } as const
 
 export type EntryFormat = keyof typeof formats
@@ -59,7 +59,7 @@ export async function saveEntry(client: SupabaseClient, ownerId: string, id: str
       ...draft, revision: revision + 1, updated_at: new Date().toISOString(),
     }).eq('owner_id', ownerId).eq('id', id).eq('revision', revision).select('id').maybeSingle()
     if (error) throw new Error(error.message)
-    if (!data) throw new Error('该资料已在其他设备更改或删除。请重新打开最新版本。')
+    if (!data) throw new Error('This entry was changed or deleted on another device. Reopen it to get the latest version.')
     return
   }
 
@@ -81,7 +81,7 @@ export async function saveEntryAudio(
   if (uploadError) {
     // A retry after a lost response can find the same immutable object already uploaded.
     const { data: uploaded } = await bucket.info(asset.object_path)
-    if (uploaded?.size !== asset.size_bytes) throw new Error(`上传音频失败：${uploadError.message}`)
+    if (uploaded?.size !== asset.size_bytes) throw new Error(`Audio upload failed: ${uploadError.message}`)
   }
 
   const row = { ...asset, owner_id: ownerId, entry_id: entryId }
@@ -97,9 +97,9 @@ export async function saveEntryAudio(
     .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', 'audio').maybeSingle()
   if (current?.id === asset.id && current.object_path === asset.object_path) return
   if (!error || error.code === '23505') {
-    throw new Error('音频关联已更新，请重新打开最新资料后再操作。')
+    throw new Error('The audio has changed. Reopen this entry to try again.')
   }
-  throw new Error(`音频已上传，关联保存失败：${error.message}`)
+  throw new Error(`Audio uploaded, but linking it to this entry failed: ${error.message}`)
 }
 
 export async function unlinkEntryAudio(client: SupabaseClient, ownerId: string, entryId: string, audio: MediaAsset) {
@@ -111,7 +111,7 @@ export async function unlinkEntryAudio(client: SupabaseClient, ownerId: string, 
     const { data: current, error: readError } = await client.from('media_assets').select('id')
       .eq('owner_id', ownerId).eq('entry_id', entryId).eq('role', 'audio').maybeSingle()
     if (readError) throw new Error(readError.message)
-    if (current) throw new Error('音频关联已更新，请重新打开最新资料后再操作。')
+    if (current) throw new Error('The audio has changed. Reopen this entry to try again.')
   }
 }
 
@@ -119,5 +119,5 @@ export async function deleteEntry(client: SupabaseClient, ownerId: string, entry
   const { data, error } = await client.from('entries').delete()
     .eq('owner_id', ownerId).eq('id', entry.id).eq('revision', entry.revision).select('id').maybeSingle()
   if (error) throw new Error(error.message)
-  if (!data) throw new Error('该资料已在其他设备更改或删除。请重新打开最新版本。')
+  if (!data) throw new Error('This entry was changed or deleted on another device. Reopen it to get the latest version.')
 }
