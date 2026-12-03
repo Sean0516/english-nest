@@ -19,14 +19,13 @@ const mediaTypes: Record<Role, Record<string, string>> = {
 }
 const roleLabels = { audio: 'Audio', video: 'Video', cover: 'Cover image' }
 
-export default function CloudEntryForm({ client, ownerId, kind, existing, close, onSaved, onMediaSaved }: {
+export default function CloudEntryForm({ client, ownerId, kind, existing, close, onSaved }: {
   client: SupabaseClient
   ownerId: string
   kind: ContentKind
   existing?: CloudEntry
   close: () => void
   onSaved: () => void
-  onMediaSaved: (id: string, role: Role, asset?: MediaAsset) => void
 }) {
   const [tags, setTags] = useState<{ id: string; name: string }[]>([])
   const [selectedTags, setSelectedTags] = useState<string[]>(existing?.entry_tags.flatMap(link => link.tags ? [link.tags.name] : []) ?? [])
@@ -59,15 +58,14 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
   const [expressions, setExpressions] = useState<Expression[]>(existing?.expressions ?? [])
   const [id] = useState(() => existing?.id ?? crypto.randomUUID())
   const [revision, setRevision] = useState(existing?.revision)
-  const [pending, setPending] = useState<EntryDraft>()
-  const [busy, setBusy] = useState<'body' | Role | null>(null)
+  const [savedDraft, setSavedDraft] = useState<string>()
+  const [savedTags, setSavedTags] = useState(selectedTags)
+  const [busy, setBusy] = useState(false)
   const [error, setError] = useState('')
-  const [bodyStatus, setBodyStatus] = useState('')
   const [assets, setAssets] = useState(existing?.media_assets ?? [])
   // Undefined means unchanged; null is an explicit request to unlink a file.
   const [changes, setChanges] = useState<Partial<Record<Role, Selection | null>>>({})
   const [mediaError, setMediaError] = useState('')
-  const [mediaStatus, setMediaStatus] = useState('')
   const short = kind === 'vocabulary' && (format === 'word' || format === 'phrase')
   const collection = kind === 'vocabulary' && format === 'collection'
   const bodyLabel = short ? 'Chinese meaning' : kind === 'notes' ? 'Note body (Markdown)' : kind === 'listening' ? 'English transcript' : kind === 'drama' ? 'English dialogue or subtitles' : 'English text'
@@ -76,40 +74,39 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
     event.preventDefault()
     if (busy) return
     setError('')
-    setBodyStatus('')
-    setBusy('body')
+    setBusy(true)
     try {
-      let draft = pending
-      if (!draft) {
-        const values = new FormData(event.currentTarget)
-        const read = (name: string) => String(values.get(name) ?? '').trim()
-        const title = read('title')
-        const body = read('body')
-        const selectedExpressions = expressions
-          .map(item => ({ ...item, english: item.english.trim(), meaning: item.meaning.trim() }))
-          .filter(item => item.english || item.meaning)
-        if (selectedExpressions.some(item => !item.english || !item.meaning)) {
-          throw new Error('Enter an expression and its Chinese meaning, or remove the row.')
-        }
-        if (!title || (!body && !(collection && selectedExpressions.length))) {
-          throw new Error(collection ? 'Enter a collection title and add some text or a key expression.' : 'Enter a title and some text.')
-        }
-        draft = {
-          kind, format: kind === 'vocabulary' ? format || null : null,
-          title, body, summary: read('summary') || null, translation: read('translation') || null,
-          expressions: selectedExpressions,
-          details: {
-            ...existing?.details,
-            ...(kind === 'notes' ? { category: read('category') || undefined } : {}),
-            ...(short ? { phonetic: read('phonetic') || undefined, partOfSpeech: read('partOfSpeech') || undefined } : {}),
-          },
-        }
-        if (!existing) setPending(draft)
+      const values = new FormData(event.currentTarget)
+      const read = (name: string) => String(values.get(name) ?? '').trim()
+      const title = read('title')
+      const body = read('body')
+      const selectedExpressions = expressions
+        .map(item => ({ ...item, english: item.english.trim(), meaning: item.meaning.trim() }))
+        .filter(item => item.english || item.meaning)
+      if (selectedExpressions.some(item => !item.english || !item.meaning)) {
+        throw new Error('Enter an expression and its Chinese meaning, or remove the row.')
+      }
+      if (!title || (!body && !(collection && selectedExpressions.length))) {
+        throw new Error(collection ? 'Enter a collection title and add some text or a key expression.' : 'Enter a title and some text.')
+      }
+      const draft: EntryDraft = {
+        kind, format: kind === 'vocabulary' ? format || null : null,
+        title, body, summary: read('summary') || null, translation: read('translation') || null,
+        expressions: selectedExpressions,
+        details: {
+          ...existing?.details,
+          ...(kind === 'notes' ? { category: read('category') || undefined } : {}),
+          ...(short ? { phonetic: read('phonetic') || undefined, partOfSpeech: read('partOfSpeech') || undefined } : {}),
+        },
       }
 
-      await saveEntry(client, ownerId, id, draft, revision)
-      setRevision(revision === undefined ? 1 : revision + 1)
-      if (!tagsLoading && !tagsError) {
+      const serialized = JSON.stringify(draft)
+      if (serialized !== savedDraft) {
+        await saveEntry(client, ownerId, id, draft, revision)
+        setRevision((revision ?? 0) + 1)
+        setSavedDraft(serialized)
+      }
+      if (!tagsLoading && !tagsError && selectedTags !== savedTags) {
         // Add selected links before removing deselected ones; retries are idempotent.
         const selectedIds = tags.filter(tag => selectedTags.includes(tag.name)).map(tag => tag.id)
         if (selectedIds.length) {
@@ -121,34 +118,33 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
           const { error } = await client.from('entry_tags').delete().eq('owner_id', ownerId).eq('entry_id', id).in('tag_id', removedIds)
           if (error) throw new Error(`Text saved. Could not save tags: ${error.message}. Please try again.`)
         }
+        setSavedTags(selectedTags)
       }
-      if (!existing) {
-        for (const role of roles) {
-          const selected = changes[role]
-          if (!selected) continue
-          try {
-            await saveEntryMedia(client, ownerId, id, selected)
-            setChanges(previous => ({ ...previous, [role]: undefined }))
-          } catch (cause) {
-            throw new Error(`Text saved. Could not save ${role}: ${cause instanceof Error ? cause.message : 'Please try again.'}`)
-          }
+
+      for (const role of roles) {
+        const change = changes[role]
+        if (change === undefined) continue
+        const current = assets.find(asset => asset.role === role)
+        try {
+          if (change) await saveEntryMedia(client, ownerId, id, change, current)
+          else if (current) await unlinkEntryMedia(client, ownerId, id, current)
+        } catch (cause) {
+          const reason = cause instanceof Error ? cause.message : 'Please try again.'
+          throw new Error(`Text saved. Could not save ${role}. Press Save to retry. ${reason}`)
         }
+        setAssets(previous => [...previous.filter(asset => asset.role !== role), ...(change ? [change.asset] : [])])
+        setChanges(previous => ({ ...previous, [role]: undefined }))
       }
-      if (existing && roles.some(role => changes[role] !== undefined)) {
-        setBodyStatus('Text saved. Save your attachment changes separately.')
-      } else {
-        onSaved()
-      }
+      onSaved()
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Could not save. Please try again.')
     } finally {
-      setBusy(null)
+      setBusy(false)
     }
   }
 
   function chooseFile(role: Role, file: File) {
     setMediaError('')
-    setMediaStatus('')
     const ext = file.name.toLowerCase().split('.').pop() ?? ''
     const mimeType = mediaTypes[role][ext]
     if (!mimeType || file.size <= 0 || file.size > 50_000_000) {
@@ -162,27 +158,6 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
       original_name: file.name, mime_type: mimeType, size_bytes: file.size,
     }
     setChanges(previous => ({ ...previous, [role]: { file, asset } }))
-  }
-
-  async function submitMedia(role: Role) {
-    const change = changes[role]
-    if (!existing || busy || change === undefined) return
-    const current = assets.find(asset => asset.role === role)
-    setBusy(role)
-    setMediaError('')
-    setMediaStatus('')
-    try {
-      if (change) await saveEntryMedia(client, ownerId, id, change, current)
-      else if (current) await unlinkEntryMedia(client, ownerId, id, current)
-      setAssets(previous => [...previous.filter(asset => asset.role !== role), ...(change ? [change.asset] : [])])
-      onMediaSaved(id, role, change?.asset)
-      setMediaStatus(`${roleLabels[role]} ${change ? 'saved' : 'removed'}.`)
-      setChanges(previous => ({ ...previous, [role]: undefined }))
-    } catch (cause) {
-      setMediaError(cause instanceof Error ? cause.message : 'Could not save the attachment. Please try again.')
-    } finally {
-      setBusy(null)
-    }
   }
 
   const attachments = <div className="attachment-fields">
@@ -202,27 +177,22 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
           </label>
           {(current || change) && <button type="button" className="secondary-button" onClick={() => {
             setMediaError('')
-            setMediaStatus('')
             setChanges(previous => ({ ...previous, [role]: change === undefined ? null : undefined }))
           }}>{change === undefined ? `Remove ${role}` : 'Undo'}</button>}
-          {existing && change !== undefined && <button type="button" className="primary-button" onClick={() => submitMedia(role)}>
-            {change ? `Save ${role}` : 'Confirm removal'}
-          </button>}
         </div>
       </section>
     })}
     {mediaError && <p className="notice warning" role="alert">{mediaError}</p>}
-    {mediaStatus && <p className="notice success" role="status">{mediaStatus}</p>}
   </div>
 
   return <div className="modal-backdrop cloud-editor-backdrop">
     <form className={`edit-modal cloud-editor theme-${kind}`} role="dialog" aria-modal="true" aria-labelledby="cloud-editor-title" onSubmit={submit}>
       <div className="edit-head">
         <h2 id="cloud-editor-title"><section.icon size={21}/>{existing ? 'Edit' : 'Add'} {section.item}</h2>
-        <button type="button" className="icon-button" aria-label="Close" onClick={close} disabled={!!busy}><X size={19}/></button>
+        <button type="button" className="icon-button" aria-label="Close" onClick={close} disabled={busy}><X size={19}/></button>
       </div>
       <div className="cloud-editor-scroll">
-      <fieldset className="form-fields cloud-fields" disabled={!!pending || !!busy}>
+      <fieldset className="form-fields cloud-fields" disabled={busy}>
         {kind === 'vocabulary' && <label>Format<select value={format} onChange={event => setFormat(event.target.value as EntryFormat | '')}>
           {existing && !existing.format && <option value="">Uncategorized</option>}
           {Object.entries(formats).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
@@ -263,13 +233,12 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
             <button type="button" className="secondary-button" onClick={() => setExpressions(items => [...items, { english: '', meaning: '' }])}>Add expression</button>
           </div>
         </details>
-        {error && <p className="notice warning" role="alert">{error}</p>}
-        {bodyStatus && <p className="notice success" role="status">{bodyStatus}</p>}
       </fieldset>
       </div>
+      {error && <p className="notice warning save-error" role="alert">{error}</p>}
       <div className="form-actions">
-        <button type="button" className="secondary-button" onClick={close} disabled={!!busy}>Close</button>
-        <button type="submit" className="primary-button" disabled={!!busy}><Save size={16}/>{busy === 'body' ? 'Saving…' : pending ? 'Retry save' : existing ? 'Save text' : `Save ${section.item}`}</button>
+        <button type="button" className="secondary-button" onClick={close} disabled={busy}>Close</button>
+        <button type="submit" className="primary-button" disabled={busy}><Save size={16}/>{busy ? 'Saving…' : 'Save'}</button>
       </div>
     </form>
   </div>

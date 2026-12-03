@@ -70,7 +70,18 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
   const [page, setPage] = useState(1)
   const [pageSize, setPageSize] = useState(5)
   const [speechRate, setSpeechRate] = useState(1)
-  const [hideChinese, setHideChinese] = useState(false)
+  const preferenceKey = `english-nest.hide-chinese.${ownerId}`
+  const [hideChinese, setHideChinese] = useState(() => {
+    try { return localStorage.getItem(preferenceKey) === 'true' }
+    catch { return false }
+  })
+
+  function toggleChinese() {
+    const next = !hideChinese
+    setHideChinese(next)
+    try { localStorage.setItem(preferenceKey, String(next)) }
+    catch { /* The setting still applies for this session if storage is unavailable. */ }
+  }
   const [detailId, setDetailId] = useState<string>()
   const [editor, setEditor] = useState<CloudEntry | 'new' | null>(null)
   const [deleting, setDeleting] = useState<CloudEntry>()
@@ -185,10 +196,18 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
       .some(value => value?.toLowerCase().includes(needle)))
   const pageCount = Math.ceil(filtered.length / pageSize)
   const currentPage = Math.min(page, Math.max(1, pageCount))
-  const detail = entries.find(entry => entry.id === detailId)
+  const detailIndex = filtered.findIndex(entry => entry.id === detailId)
+  const detail = filtered[detailIndex]
+
+  function showDetailAt(index: number) {
+    const entry = filtered[index]
+    if (!entry) return
+    setDetailId(entry.id)
+    setPage(Math.floor(index / pageSize) + 1)
+  }
 
   return <div className="app-shell">
-    <aside className={`sidebar ${mobileOpen ? 'open' : ''}`}>
+    <aside id="library-menu" className={`sidebar ${mobileOpen ? 'open' : ''}`}>
       <button className="brand" onClick={() => navigate('home')}><span className="brand-mark"><Feather size={20}/></span><b>English Nest</b></button>
       <nav aria-label="Library">
         <button className={`nav-item ${route === 'home' ? 'active' : ''}`} onClick={() => navigate('home')}><House size={18}/>Home</button>
@@ -203,7 +222,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
     {mobileOpen && <button className="scrim" aria-label="Close menu" onClick={() => setMobileOpen(false)} />}
     <main className="main-area">
       <header className="topbar">
-        <button className="icon-button mobile-menu" aria-label="Open menu" onClick={() => setMobileOpen(!mobileOpen)}><Menu size={20}/></button>
+        <button className="icon-button mobile-menu" aria-label="Open menu" aria-controls="library-menu" aria-expanded={mobileOpen} onClick={() => setMobileOpen(!mobileOpen)}><Menu size={20}/></button>
         <span className="breadcrumb">My library</span>
         <button className="secondary-button" onClick={signOut}>Sign out</button>
       </header>
@@ -232,6 +251,9 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
             <label className="search-box"><Search size={17}/><input aria-label="Search entries" placeholder="Search English, Chinese, or key expressions" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} /></label>
             {tags.length > 0 && <label className="tag-filter"><Tags size={15}/><select aria-label="Filter by tag" value={tag} onChange={event => { setTag(event.target.value); setPage(1) }}><option value="">All tags</option>{tags.map(name => <option key={name}>{name}</option>)}</select></label>}
           </div>
+          {route === 'vocabulary' && <button type="button" className="secondary-button language-toggle" onClick={toggleChinese}>
+            {hideChinese ? 'Show Chinese' : 'Hide Chinese'}
+          </button>}
           {managing && <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add</button>}
         </div>
         {feedback && <p role="status" className="notice">{feedback}</p>}
@@ -240,7 +262,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
           filtered.length === 0 ? <p className="empty-state">{query || tag ? 'No matching entries.' : (managing ? 'Add your first entry to get started.' : 'No entries yet.')}</p> :
           <div className={`collection-results ${managing ? 'cloud-management-list' : 'vocabulary-list'}`}>
             {filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(entry => {
-              const card = <CollectionCard key={entry.id} entry={entry} open={() => setDetailId(entry.id)}/>
+              const card = <CollectionCard key={entry.id} entry={entry} hideChinese={!managing && entry.kind === 'vocabulary' && hideChinese} open={() => setDetailId(entry.id)}/>
               return managing ? <div key={entry.id} className="cloud-managed-row">
                 {card}
                 <div className="cloud-entry-actions">
@@ -254,14 +276,17 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
         </>}
       </div>
     </main>
+    <nav className="mobile-tabs" aria-label="Study sections">
+      <a href="#/home" aria-current={route === 'home' ? 'page' : undefined}><House size={19}/>Home</a>
+      {collectionKinds.map(item => {
+        const { icon: Icon, name } = collections[item]
+        return <a key={item} href={`#/${item}`} aria-current={route === item ? 'page' : undefined}><Icon size={19}/>{name}</a>
+      })}
+    </nav>
     {editor && managing && kind && <CloudEntryForm key={editor === 'new' ? 'new' : editor.id} client={client} ownerId={ownerId} kind={kind}
       existing={editor === 'new' ? undefined : editor} close={() => {
         setEditor(null)
         setRefresh(value => value + 1)
-      }} onMediaSaved={(id, role, asset) => {
-        setEntries(items => items.map(item => item.id === id
-          ? { ...item, media_assets: [...item.media_assets.filter(previous => previous.role !== role), ...(asset ? [asset] : [])] }
-          : item))
       }} onSaved={() => {
       setEditor(null)
       setFeedback(`${section?.name} saved.`)
@@ -270,7 +295,8 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
       setPage(1)
       setRefresh(value => value + 1)
     }} />}
-    {detail && !deleting && <EntryDetail key={detail.id} speechRate={speechRate} setSpeechRate={setSpeechRate} hideChinese={hideChinese} toggleChinese={() => setHideChinese(value => !value)} entry={detail} getLink={getLink} close={() => setDetailId(undefined)} />}
+    {detail && !deleting && <EntryDetail key={detail.id} index={detailIndex} total={filtered.length} showDetailAt={showDetailAt}
+      speechRate={speechRate} setSpeechRate={setSpeechRate} hideChinese={hideChinese} toggleChinese={toggleChinese} entry={detail} getLink={getLink} close={() => setDetailId(undefined)} />}
     {deleting && <div className="modal-backdrop">
       <section className="confirm-dialog" role="alertdialog" aria-modal="true" aria-labelledby="cloud-delete-title">
         <span className="confirm-icon"><Trash2 size={19}/></span>
@@ -286,11 +312,18 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
   </div>
 }
 
-function CollectionCard({ entry, open }: { entry: CloudEntry; open: () => void }) {
+function englishPreview(text: string | null) {
+  return text?.split(/\r?\n/).filter(line => !/\p{Script=Han}/u.test(line)).join('\n').trim() ?? ''
+}
+
+function CollectionCard({ entry, hideChinese, open }: { entry: CloudEntry; hideChinese: boolean; open: () => void }) {
   const { kind, details } = entry
   const Icon = collections[kind].icon
   const names = tagNames(entry)
-  const excerpt = entry.summary || entry.body || entry.expressions[0]?.meaning
+  const short = entry.format === 'word' || entry.format === 'phrase'
+  const excerpt = hideChinese
+    ? englishPreview(entry.summary) || (!short && englishPreview(entry.body))
+    : entry.summary || entry.body || entry.expressions[0]?.meaning
   const audio = entry.media_assets.find(asset => asset.role === 'audio')
   const video = entry.media_assets.find(asset => asset.role === 'video')
   return <article className={`vocabulary-row collection-card card-${kind} theme-${kind}`}>
@@ -312,12 +345,18 @@ function CollectionCard({ entry, open }: { entry: CloudEntry; open: () => void }
   </article>
 }
 
-function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speechRate, setSpeechRate }: {
+function EntryDetail({ entry, index, total, showDetailAt, getLink, close, hideChinese, toggleChinese, speechRate, setSpeechRate }: {
+  index: number; total: number; showDetailAt: (index: number) => void
   speechRate: number; setSpeechRate: (rate: number) => void
   hideChinese: boolean; toggleChinese: () => void
   entry: CloudEntry; getLink: GetLink; close: () => void
 }) {
   const short = entry.format === 'word' || entry.format === 'phrase'
+  const studyBody = hideChinese && entry.kind === 'vocabulary' && !short ? englishPreview(entry.body) : entry.body
+  const pronunciation = [entry.details.phonetic, entry.details.partOfSpeech].filter(Boolean).join(' · ')
+  const extraLines = short ? (entry.translation ?? '').trim().split(/\r?\n/).filter(line => line.trim()) : []
+  const englishLine = (line: string) => /[a-z]/i.test(line) && !/\p{Script=Han}/u.test(line)
+  const bilingualExample = extraLines.length === 2 && englishLine(extraLines[0]) && /\p{Script=Han}/u.test(extraLines[1])
   const activeSpeech = useRef<SpeechSynthesisUtterance | null>(null)
   const [speaking, setSpeaking] = useState('')
   const [speechError, setSpeechError] = useState('')
@@ -385,17 +424,22 @@ function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speech
       onClick={() => active ? stopSpeech() : speak(text, key)}>{active ? <Square size={14}/> : <Volume2 size={16}/>}</button>
   }
   return <div className="modal-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) close() }}>
-    <div className={`cloud-detail-shell theme-${entry.kind}`} role="dialog" aria-modal="true" aria-label={entry.title}>
+    <div className={`cloud-detail-shell theme-${entry.kind} ${short ? 'word-sheet' : ''}`} role="dialog" aria-modal="true" aria-label={entry.title}>
       <section className="detail-modal" onPlayCapture={stopSpeech}>
         <button className="modal-close" aria-label="Close details" onClick={close}><X size={19}/></button>
+        <div className="detail-reading-area">
+        <header className="detail-heading">
         <span className="eyebrow">{entry.format ? formats[entry.format] : collections[entry.kind].name}</span>
         <h2>{entry.title}{short && !hasAudio && speechButton(entry.title, 'title')}</h2>
+        {short && pronunciation && <p className="word-pronunciation">{pronunciation}</p>}
+        {short && entry.body && !hideChinese && <p className="word-definition preline">{entry.body}</p>}
+        </header>
         <div className="study-controls">
           <button type="button" className="secondary-button" onClick={toggleChinese}>
             {hideChinese ? 'Show Chinese' : 'Hide Chinese'}
           </button>
           {((!hasAudio && entry.kind === 'vocabulary' && /[a-z]/i.test(short ? entry.title : entry.body)) ||
-            entry.expressions.some(item => /[a-z]/i.test(item.english + (item.example ?? '')))) &&
+            bilingualExample || entry.expressions.some(item => /[a-z]/i.test(item.english + (item.example ?? '')))) &&
             <label className="study-audio-speed">
               <select aria-label="Reading speed" title="Reading speed" value={speechRate} onChange={event => {
                 const rate = Number(event.target.value)
@@ -409,14 +453,18 @@ function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speech
         <div className="detail-content">
           {speechError && <p role="alert" className="notice warning">{speechError}</p>}
           {entry.summary && (!hideChinese || !/\p{Script=Han}/u.test(entry.summary)) && <p>{entry.summary}</p>}
-          {short && <p>{[entry.details.phonetic, entry.details.partOfSpeech].filter(Boolean).join(' · ')}</p>}
           {entry.media_assets.map(asset => <PrivateMedia key={asset.id} asset={asset} getLink={getLink} />)}
-          {entry.body && (!short || !hideChinese) && <><h3>{short ? '中文释义' : entry.kind === 'listening' ? '英文听力原文' : entry.kind === 'drama' ? '英文台词' : '英文原文'}{!short && entry.kind === 'vocabulary' && !hasAudio && speechButton(entry.body, 'body')}</h3>
-            {entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.body}</ReactMarkdown></article> : <p className="preline">{entry.body}</p>}</>}
-          {!hideChinese && entry.translation && <section className="cloud-translation"><h3>中文译文</h3>{entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.translation}</ReactMarkdown></article> : <p className="preline">{entry.translation}</p>}</section>}
+          {studyBody && !short && <><h3>{entry.kind === 'listening' ? '英文听力原文' : entry.kind === 'drama' ? '英文台词' : '英文原文'}{!short && entry.kind === 'vocabulary' && !hasAudio && speechButton(studyBody, 'body')}</h3>
+            {entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{studyBody}</ReactMarkdown></article> : <p className="preline">{studyBody}</p>}</>}
+          {bilingualExample && <section className="word-example">
+            <h3>例句</h3>
+            <div className="spoken-line"><p lang="en">{extraLines[0]}</p>{speechButton(extraLines[0], 'bilingual-example')}</div>
+            {!hideChinese && <p className="example-meaning" lang="zh">{extraLines[1]}</p>}
+          </section>}
+          {!hideChinese && !bilingualExample && entry.translation && <section className="cloud-translation"><h3>{short ? '补充说明' : '中文译文'}</h3>{entry.kind === 'notes' ? <article className="markdown"><ReactMarkdown>{entry.translation}</ReactMarkdown></article> : <p className="preline">{entry.translation}</p>}</section>}
           {entry.expressions.length > 0 && <><h3>重点表达</h3><dl className="cloud-expressions">
             {entry.expressions.map((item, index) => <div key={index}>
-              <dt>{item.english}{speechButton(item.english, `expression-${index}`)}</dt>
+              <dt><span lang="en">{item.english}</span>{speechButton(item.english, `expression-${index}`)}</dt>
               <dd>
                 {!hideChinese && item.meaning}
                 {item.example && <p>{item.example}{speechButton(item.example, `example-${index}`)}</p>}
@@ -430,6 +478,12 @@ function EntryDetail({ entry, getLink, close, hideChinese, toggleChinese, speech
             </div>)}
           </dl></>}
         </div>
+        </div>
+        <nav className="study-navigation" aria-label="Study navigation">
+          <button className="secondary-button" disabled={index === 0} onClick={() => showDetailAt(index - 1)}>Previous</button>
+          <span aria-label="Study position">{index + 1} / {total}</span>
+          <button className="secondary-button" disabled={index + 1 === total} onClick={() => showDetailAt(index + 1)}>Next</button>
+        </nav>
       </section>
     </div>
   </div>
@@ -466,7 +520,10 @@ function PrivateMedia({ asset, getLink }: { asset: MediaAsset; getLink: GetLink 
     if (media.readyState > 0) restorePosition()
     else media.addEventListener('loadedmetadata', restorePosition, { once: true })
     void media.play().catch(() => {})
-    return () => media.removeEventListener('loadedmetadata', restorePosition)
+    return () => {
+      media.removeEventListener('loadedmetadata', restorePosition)
+      media.pause()
+    }
   }, [link])
 
   useEffect(() => {

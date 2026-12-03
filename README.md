@@ -16,13 +16,17 @@ Before starting Vite, fill `.env.local` with the project's URL and publishable k
 
 The files under `src/content` and `public/media` are migration inputs. This version reads its content from Supabase and excludes those files from the Vite build.
 
-Vocabulary supports words and longer expressions, Listening pairs audio with a transcript, Drama supports a video, cover image and dialogue, and Notes supports a category and Markdown. Selected files upload when creating an entry. When editing, save attachment changes from the corresponding file field. Replacing or unlinking an attachment leaves the previous file in private Storage.
+Vocabulary supports words and longer expressions, Listening pairs audio with a transcript, Drama supports a video, cover image and dialogue, and Notes supports a category and Markdown. Use **Save** to apply text, tags, and attachment changes together. If an attachment fails, leave the editor open and press **Save** to retry. In the detail view, **Previous** and **Next** follow the current filtered list across pages. Replacing or unlinking an attachment leaves the previous file in private Storage.
 
 ## Deploy to GitHub Pages
 
 Push the project to a GitHub repository on the `main` branch. In repository **Settings → Pages**, choose **GitHub Actions** as the build and deployment source. The workflow in `.github/workflows/deploy.yml` builds and publishes the site after each push. Vite sets the project base path from the repository name in Actions. Hash navigation supports direct links and page refreshes.
 
 For a local production build, run `npm run build`; preview it with `npm run preview`.
+
+## Use on a phone
+
+Open the published HTTPS site. On iPhone, use Safari’s Share menu → Add to Home Screen and enable Open as Web App if shown. In Android Chrome, use the browser menu → Install app or Add to Home screen. Launch English Nest from its icon. Sign-in, learning materials and media require an internet connection.
 
 ## Organizing words, phrases, and notes
 
