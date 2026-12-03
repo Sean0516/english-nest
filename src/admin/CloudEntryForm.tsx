@@ -212,6 +212,16 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
           <label>{bodyLabel}<textarea name="body" rows={6} defaultValue={existing?.body} placeholder={short ? 'Enter the Chinese meaning' : 'Enter the English text'} required={!collection} /></label>
           <label>{short ? 'Additional translation (optional)' : 'Chinese translation'}<textarea name="translation" rows={6} defaultValue={existing?.translation ?? ''} placeholder="Enter the Chinese translation" /></label>
         </div>
+        <details className="cloud-form-section" open={collection || undefined}><summary>Key expressions <small>{expressions.length ? `${expressions.length}` : 'Optional'}</small></summary>
+          <div className="cloud-form-inner">
+            {expressions.map((expression, index) => <div className="cloud-expression" key={index}>
+              <label>English expression<input value={expression.english} onChange={event => setExpressions(items => items.map((item, at) => at === index ? { ...item, english: event.target.value } : item))} /></label>
+              <label>Chinese meaning<input value={expression.meaning} onChange={event => setExpressions(items => items.map((item, at) => at === index ? { ...item, meaning: event.target.value } : item))} /></label>
+              <button type="button" className="secondary-button" onClick={() => setExpressions(items => items.filter((_, at) => at !== index))}>Remove</button>
+            </div>)}
+            <button type="button" className="secondary-button" onClick={() => setExpressions(items => [...items, { english: '', meaning: '' }])}>Add expression</button>
+          </div>
+        </details>
         {(kind === 'vocabulary' || kind === 'notes') && attachments}
         <details className="cloud-form-section"><summary>Summary <small>Optional</small></summary>
           <div className="cloud-form-inner">
@@ -223,16 +233,6 @@ export default function CloudEntryForm({ client, ownerId, kind, existing, close,
             <label>Phonetic transcription<input name="phonetic" defaultValue={existing?.details.phonetic} /></label><label>Part of speech<input name="partOfSpeech" defaultValue={existing?.details.partOfSpeech} /></label>
           </div>
         </details>}
-        <details className="cloud-form-section" open={collection || undefined}><summary>Key expressions <small>{expressions.length ? `${expressions.length}` : 'Optional'}</small></summary>
-          <div className="cloud-form-inner">
-            {expressions.map((expression, index) => <div className="cloud-expression" key={index}>
-              <label>English expression<input value={expression.english} onChange={event => setExpressions(items => items.map((item, at) => at === index ? { ...item, english: event.target.value } : item))} /></label>
-              <label>Chinese meaning<input value={expression.meaning} onChange={event => setExpressions(items => items.map((item, at) => at === index ? { ...item, meaning: event.target.value } : item))} /></label>
-              <button type="button" className="secondary-button" onClick={() => setExpressions(items => items.filter((_, at) => at !== index))}>Remove</button>
-            </div>)}
-            <button type="button" className="secondary-button" onClick={() => setExpressions(items => [...items, { english: '', meaning: '' }])}>Add expression</button>
-          </div>
-        </details>
       </fieldset>
       </div>
       {error && <p className="notice warning save-error" role="alert">{error}</p>}

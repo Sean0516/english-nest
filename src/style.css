@@ -21,7 +21,7 @@
 @media(max-width:520px){.pagination{gap:7px}.pagination button{padding:0 7px}.page-size{margin-right:auto}}
 .managed-row>div{min-width:0;overflow:hidden}.managed-row b{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;word-break:break-word;line-height:1.55}.managed-row small{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
 
-.cloud-login{min-height:100dvh;display:grid;place-items:center;padding:24px}.cloud-login form{width:min(100%,520px);display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-height:none;overflow:visible;padding:32px}.cloud-login form input{min-height:44px;font-size:14px}.cloud-login form>.primary-button{min-height:44px}.cloud-login h1{margin:0}.cloud-fields{border:0;padding:0;margin:0;min-width:0}.cloud-fields details>summary{margin-bottom:8px}.cloud-fields details label{margin:8px 0}.cloud-expression{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));align-items:end;gap:8px;margin-bottom:8px}.cloud-expressions div{border-bottom:1px solid rgb(128 128 128/.2);padding:8px 0}.cloud-expressions dt{font-weight:600}.cloud-expressions dd{margin:2px 0 0}.cloud-media{margin:12px 0}.cloud-media audio{width:min(100%,420px)}
+.cloud-login{min-height:100dvh;display:grid;place-items:center;padding:24px}.cloud-login form{width:min(100%,520px);display:grid;grid-template-columns:minmax(0,1fr);gap:18px;max-height:none;overflow:visible;padding:32px}.cloud-login form input{min-height:44px;font-size:14px}.cloud-login form>.primary-button{min-height:44px}.cloud-login h1{margin:0}.cloud-fields{border:0;padding:0;margin:0;min-width:0}.cloud-fields details>summary{margin-bottom:8px}.cloud-fields details label{margin:8px 0}.cloud-expression{display:grid;grid-template-columns:repeat(2,minmax(0,1fr)) auto;align-items:end;gap:8px;margin-bottom:8px}.cloud-expressions div{border-bottom:1px solid rgb(128 128 128/.2);padding:8px 0}.cloud-expressions dt{font-weight:600}.cloud-expressions dd{margin:2px 0 0}.cloud-media{margin:12px 0}.cloud-media audio{width:min(100%,420px)}
 
 .cloud-editor-backdrop { padding: 16px; }
 .cloud-editor {
@@ -143,6 +143,12 @@
 .cloud-editor .cloud-form-section > summary { padding: 16px 18px; font-size: 13px; }
 .cloud-editor .cloud-form-inner { gap: 18px; padding: 4px 18px 20px; }
 .cloud-editor .cloud-expression { gap: 14px; padding-bottom: 18px; border-bottom: 1px solid #e8e7df; }
+.cloud-expression > .secondary-button { justify-self: end; padding: 5px 10px; min-height: 32px; }
+@media (max-width: 600px) {
+  .cloud-expression { grid-template-columns: minmax(0, 1fr); }
+  .cloud-expression > .secondary-button { min-height: 44px; }
+}
+
 .cloud-editor .cloud-audio-field { padding: 18px; gap: 16px; border-radius: 12px; }
 .cloud-editor .form-actions { padding: 18px 32px; }
 .cloud-editor .tag-picker { padding: 14px 16px 16px; border-radius: 12px; }
