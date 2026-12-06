@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import ReactMarkdown from 'react-markdown'
-import { ArrowUpRight, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
+import { ArrowUpRight, Eye, EyeOff, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
 import CloudEntryForm from './admin/CloudEntryForm'
 import TagManager from './admin/TagManager'
 import Pagination from './components/Pagination'
@@ -251,7 +251,8 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
             <label className="search-box"><Search size={17}/><input aria-label="Search entries" placeholder="Search English, Chinese, or key expressions" value={query} onChange={event => { setQuery(event.target.value); setPage(1) }} /></label>
             {tags.length > 0 && <label className="tag-filter"><Tags size={15}/><select aria-label="Filter by tag" value={tag} onChange={event => { setTag(event.target.value); setPage(1) }}><option value="">All tags</option>{tags.map(name => <option key={name}>{name}</option>)}</select></label>}
           </div>
-          {route === 'vocabulary' && <button type="button" className="secondary-button language-toggle" onClick={toggleChinese}>
+          {!managing && <button type="button" className="secondary-button language-toggle" onClick={toggleChinese}>
+            {hideChinese ? <Eye size={16} aria-hidden="true"/> : <EyeOff size={16} aria-hidden="true"/>}
             {hideChinese ? 'Show Chinese' : 'Hide Chinese'}
           </button>}
           {managing && <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add</button>}
@@ -262,7 +263,7 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
           filtered.length === 0 ? <p className="empty-state">{query || tag ? 'No matching entries.' : (managing ? 'Add your first entry to get started.' : 'No entries yet.')}</p> :
           <div className={`collection-results ${managing ? 'cloud-management-list' : 'vocabulary-list'}`}>
             {filtered.slice((currentPage - 1) * pageSize, currentPage * pageSize).map(entry => {
-              const card = <CollectionCard key={entry.id} entry={entry} hideChinese={!managing && entry.kind === 'vocabulary' && hideChinese} open={() => setDetailId(entry.id)}/>
+              const card = <CollectionCard key={entry.id} entry={entry} hideChinese={!managing && hideChinese} open={() => setDetailId(entry.id)}/>
               return managing ? <div key={entry.id} className="cloud-managed-row">
                 {card}
                 <div className="cloud-entry-actions">
@@ -352,7 +353,7 @@ function EntryDetail({ entry, index, total, showDetailAt, getLink, close, hideCh
   entry: CloudEntry; getLink: GetLink; close: () => void
 }) {
   const short = entry.format === 'word' || entry.format === 'phrase'
-  const studyBody = hideChinese && entry.kind === 'vocabulary' && !short ? englishPreview(entry.body) : entry.body
+  const studyBody = hideChinese && !short ? englishPreview(entry.body) : entry.body
   const pronunciation = [entry.details.phonetic, entry.details.partOfSpeech].filter(Boolean).join(' · ')
   const extraLines = short ? (entry.translation ?? '').trim().split(/\r?\n/).filter(line => line.trim()) : []
   const englishLine = (line: string) => /[a-z]/i.test(line) && !/\p{Script=Han}/u.test(line)

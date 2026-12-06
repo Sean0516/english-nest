@@ -320,6 +320,6 @@
   .main-area { min-height: auto; padding-bottom: 0; }
 }
 
-.theme-vocabulary .collection-toolbar { flex-wrap: wrap; gap: 10px; }
-.language-toggle { min-height: 38px; }
+.collection-toolbar { flex-wrap: wrap; gap: 10px; }
+.language-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; background: #eef2eb; color: #48664e; }
 @media (max-width: 720px) { .language-toggle { min-height: 44px; } }
