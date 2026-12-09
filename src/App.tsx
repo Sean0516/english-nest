@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState, type FormEvent } from 'react'
 import type { Session, SupabaseClient } from '@supabase/supabase-js'
 import ReactMarkdown from 'react-markdown'
-import { ArrowUpRight, Eye, EyeOff, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
+import { ArrowUpRight, Download, Eye, EyeOff, Feather, Headphones, House, Menu, NotebookPen, Pencil, Play, Plus, Search, Tags, Trash2, Volume2, Square, X } from 'lucide-react'
 import CloudEntryForm from './admin/CloudEntryForm'
 import TagManager from './admin/TagManager'
 import Pagination from './components/Pagination'
@@ -11,6 +11,34 @@ import { collections, collectionKinds } from './collections'
 const tagNames = (entry: CloudEntry) => entry.entry_tags.flatMap(link => link.tags ? [link.tags.name] : [])
 const playbackRates = [0.5, 0.75, 1, 1.25, 1.5, 1.75, 2]
 const readRoute = () => window.location.hash.replace(/^#\//, '') || 'home'
+
+function downloadVocabulary(entries: CloudEntry[]) {
+  const records = entries.map(entry => ({
+    id: entry.id,
+    kind: entry.kind,
+    format: entry.format,
+    title: entry.title,
+    summary: entry.summary,
+    body: entry.body,
+    translation: entry.translation,
+    expressions: entry.expressions,
+    details: entry.details,
+    tags: tagNames(entry),
+    media_assets: entry.media_assets,
+    revision: entry.revision,
+    created_at: entry.created_at,
+    updated_at: entry.updated_at,
+  }))
+  const file = new Blob([JSON.stringify(records, null, 2), '\n'], { type: 'application/json;charset=utf-8' })
+  const url = URL.createObjectURL(file)
+  const link = document.createElement('a')
+  link.href = url
+  link.download = 'english-nest-vocabulary.json'
+  document.body.append(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+}
 
 export default function App() {
   const [session, setSession] = useState<Session | null>()
@@ -255,7 +283,13 @@ function Library({ client, ownerId }: { client: SupabaseClient; ownerId: string 
             {hideChinese ? <Eye size={16} aria-hidden="true"/> : <EyeOff size={16} aria-hidden="true"/>}
             {hideChinese ? 'Show Chinese' : 'Hide Chinese'}
           </button>}
-          {managing && <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add</button>}
+          {managing && <div className="collection-actions">
+            {kind === 'vocabulary' && <button type="button" className="secondary-button" title="Export all vocabulary as JSON"
+              disabled={loading || !!loadError || scopedEntries.length === 0} onClick={() => downloadVocabulary(scopedEntries)}>
+              <Download size={16} aria-hidden="true"/>Export
+            </button>}
+            <button className="primary-button" onClick={() => { setFeedback(''); setEditor('new') }}><Plus size={17}/>Add</button>
+          </div>}
         </div>
         {feedback && <p role="status" className="notice">{feedback}</p>}
         {loadError ? <div role="alert" className="notice warning">Could not load entries: {loadError} <button className="secondary-button" onClick={() => setRefresh(value => value + 1)}>Retry</button></div> :

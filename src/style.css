@@ -321,5 +321,7 @@
 }
 
 .collection-toolbar { flex-wrap: wrap; gap: 10px; }
+.collection-actions, .collection-actions .secondary-button { display: inline-flex; align-items: center; gap: 8px; }
+.collection-actions .secondary-button:disabled { opacity: .5; cursor: default; }
 .language-toggle { display: inline-flex; align-items: center; gap: 7px; min-height: 38px; background: #eef2eb; color: #48664e; }
 @media (max-width: 720px) { .language-toggle { min-height: 44px; } }
